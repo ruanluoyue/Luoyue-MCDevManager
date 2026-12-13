@@ -69,6 +69,7 @@ const PERSISTED_PREF_KEYS = new Set<string>([
   "luoyue_christmas_decor_v1",
   "luoyue_community_replies_v1",
   "luoyue-platform-name",
+  "luoyue-ui-locale",
 ]);
 
 function isPersistedPrefKey(key: string): boolean {
@@ -718,6 +719,7 @@ async function handleAndroidCacheRoute(method: string): Promise<Response> {
       "luoyue_christmas_decor",
       "luoyue_community_replies",
       "luoyue_mcdevmanager_had_session",
+      "luoyue-ui-locale",
     ];
     try {
       const toRemove: string[] = [];

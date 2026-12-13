@@ -25,15 +25,15 @@
 
 ## 快速下载与安装
 
-前往本仓库右侧 **[Releases 最新版页面](../../releases/latest)** 下载对应平台安装包，也可在 **[全部历史版本](../../releases)** 中随时回看与下载往期版本（如 `v1.0.5`、`v1.0.4`）：
+前往本仓库右侧 **[Releases 最新版页面](../../releases/latest)** 下载对应平台安装包，也可在 **[全部历史版本](../../releases)** 中随时回看与下载往期版本（如 `v2.2.0`、`v1.0.5`、`v1.0.4`）：
 
 | 平台版本 | 文件名 | 大小 | 适用设备与特性 |
 | :--- | :--- | :---: | :--- |
-| **macOS 桌面 App** | `Luoyue-MCDevManager-macOS-arm64-v2.2.0.dmg` | ~164 MB | Apple Silicon（M 系列芯片）Mac；全新流金弯月萌娃图标、多账号快速切换、原生登录窗口与 7-Zip/FFmpeg 引擎 |
-| **Windows x64 App** | `Luoyue-MCDevManager-Windows-x64-v2.2.0.zip` | ~179 MB | 标准 Intel / AMD 64 位 Windows 10/11；免安装，解压后双击 `Luoyue MCDevManager.exe` 即用 |
-| **Windows ARM64 App** | `Luoyue-MCDevManager-Windows-arm64-v2.2.0.zip` | ~179 MB | **Apple Silicon Mac 上的 Parallels / VMware Windows 11 ARM 虚拟机**及骁龙 ARM 笔记本（原生零转译） |
-| **Android 手机/平板 APK** | `Luoyue-MCDevManager-Android-v2.2.0.apk` | ~3.5 MB | Android ARM64 手机与平板；修复重启设置重置、全新自适应图标、多账号快速切换、按需下载 Chunker 存档转换与竖屏邮件 |
-| **Web 本地开源版** | `Luoyue-MCDevManager-Web-v2.2.0.zip` | ~166 MB | macOS / Windows / Linux 通用；内置便携 Node.js，双击脚本即可在 `http://localhost:3000` 运行 |
+| **macOS 桌面 App** | `Luoyue-MCDevManager-macOS-arm64-v2.3.0.dmg` | ~166 MB | Apple Silicon（M 系列芯片）Mac；新增 10 国多语言界面切换、流金弯月萌娃图标、多账号快速切换与原生登录窗口 |
+| **Windows x64 App** | `Luoyue-MCDevManager-Windows-x64-v2.3.0.zip` | ~180 MB | 标准 Intel / AMD 64 位 Windows 10/11；免安装，解压后双击 `Luoyue MCDevManager.exe` 即用，内置 10 国语言 |
+| **Windows ARM64 App** | `Luoyue-MCDevManager-Windows-arm64-v2.3.0.zip` | ~180 MB | **Apple Silicon Mac 上的 Parallels / VMware Windows 11 ARM 虚拟机**及骁龙 ARM 笔记本（原生零转译） |
+| **Android 手机/平板 APK** | `Luoyue-MCDevManager-Android-v2.3.0.apk` | ~4.0 MB | Android ARM64 手机与平板；10 国多语言切换（原生持久化不重置）、全新自适应图标、多账号快速切换与按需下载 Chunker |
+| **Web 本地开源版** | `Luoyue-MCDevManager-Web-v2.3.0.zip` | ~168 MB | macOS / Windows / Linux 通用；内置便携 Node.js，双击脚本即可在 `http://localhost:3000` 运行，支持 10 国语言 |
 
 ### 安装注意事项
 
@@ -52,6 +52,7 @@
 
 ![登录与免登入口](./docs/images/01-login.png)
 
+- **10 国多语言界面切换（v2.3.0 新增）**：在「设置 → 基本功能」最下方及登录页右上角均提供语言选择器，默认简体中文，内置**繁體中文（台灣）、繁體中文（香港）、English、日本語、한국어、Deutsch、Español、Français、Русский** 10 种语境化人工校对界面语言；支持点击实时预览与取消还原，仅翻译应用界面，**资源名称、玩家评论、玩家 ID、邮件正文与账号昵称保持原文不动**。
 - **多账号历史保留与一键快速切换（v1.0.5 新增）**：自动在本机安全保留最近登录过的开发者账号（最多 12 个，按最近使用时间排序并自动去重）；**退出登录不会清空历史记录**，返回登录界面或打开「账号中心 → 个人信息」即可直接点击历史账号快速切换，支持过期状态提示、单条移除与一键清空。Web/桌面端凭据保存在本机用户目录私有文件（`0600` 权限，仅限 `localhost` 同源访问，原始 `NTES_SESS` 不暴露给前端脚本），Android 端保存在应用私有 `SharedPreferences`。
 - **网易官方窗口登录（推荐）**：桌面端与 Android 端直接弹出独立官方登录窗口加载 `mcdev.webapp.163.com`，完整支持**账号密码、短信验证与扫码登录**；检测到登录完成后自动关闭窗口并回传会话。
 - **Cookie 登录（高级/备用）**：支持粘贴 `NTES_SESS=...` 或完整 Cookie，按 `Ctrl/⌘ + Enter` 校验提交，并内置多平台图文获取教程。

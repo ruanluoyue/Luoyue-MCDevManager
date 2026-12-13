@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { COLOR_THEME_INIT_SCRIPT } from "../lib/color-theme";
 import { UI_STYLE_INIT_SCRIPT } from "../lib/ui-style";
+import { APP_LOCALE_INIT_SCRIPT } from "../lib/i18n/types";
+import { AppLocaleRuntime } from "./components/app-locale-runtime";
 import { MobileNavOverlay } from "./components/mobile-nav-overlay";
 import "./globals.css";
 import "../android-spa/android-adaptive.css";
@@ -11,15 +13,15 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/icons/icon-192.png?v=2.2.0", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png?v=2.2.0", sizes: "512x512", type: "image/png" },
+      { url: "/icons/icon-192.png?v=2.3.0", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png?v=2.3.0", sizes: "512x512", type: "image/png" },
       { url: "/favicon.svg?v=luoyue-20260731", type: "image/svg+xml" },
     ],
-    shortcut: "/icons/icon-192.png?v=2.2.0",
+    shortcut: "/icons/icon-192.png?v=2.3.0",
     apple: [
-      { url: "/apple-touch-icon.png?v=2.2.0", sizes: "180x180", type: "image/png" },
-      { url: "/icons/icon-167.png?v=2.2.0", sizes: "167x167", type: "image/png" },
-      { url: "/icons/icon-152.png?v=2.2.0", sizes: "152x152", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=2.3.0", sizes: "180x180", type: "image/png" },
+      { url: "/icons/icon-167.png?v=2.3.0", sizes: "167x167", type: "image/png" },
+      { url: "/icons/icon-152.png?v=2.3.0", sizes: "152x152", type: "image/png" },
     ],
   },
 };
@@ -47,9 +49,11 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <script dangerouslySetInnerHTML={{ __html: COLOR_THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: UI_STYLE_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: APP_LOCALE_INIT_SCRIPT }} />
       </head>
       <body className="antialiased">
         {children}
+        <AppLocaleRuntime />
         <MobileNavOverlay />
       </body>
     </html>

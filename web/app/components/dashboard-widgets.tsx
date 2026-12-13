@@ -174,12 +174,13 @@ export function EditablePlatformName() {
             setEditing(true);
           }}
         >
-          <span className="platform-name-measure" ref={measureRef} aria-hidden="true">
+          <span className="platform-name-measure" ref={measureRef} aria-hidden="true" data-no-i18n="true">
             {name}
           </span>
           <span
             className={`platform-name-viewport ${marquee.active ? "is-marquee" : ""}`}
             ref={viewportRef}
+            data-no-i18n="true"
           >
             {marquee.active ? (
               <span

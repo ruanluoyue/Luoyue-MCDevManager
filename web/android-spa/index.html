@@ -58,6 +58,13 @@
               ds.applePalette = rawPalette;
             }
           }
+
+          // 4. Apply interface locale (matches lib/i18n/types.ts)
+          var rawLocale = localStorage.getItem("luoyue-ui-locale");
+          var validLocales = ["zh-CN", "zh-TW", "zh-HK", "en", "ja", "ko", "de", "es", "fr", "ru"];
+          var resolvedLocale = rawLocale && validLocales.indexOf(rawLocale) !== -1 ? rawLocale : "zh-CN";
+          document.documentElement.lang = resolvedLocale;
+          ds.locale = resolvedLocale;
         } catch (e) {}
       })();
     </script>

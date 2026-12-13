@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { translateUiString } from "../../lib/i18n/runtime";
 import {
   AlertTriangle,
   BellRing,
@@ -330,7 +331,7 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
     action: "apply_self_test" | "cancel_self_test" | "cancel_review" | "online" | "delete",
     confirmText?: string,
   ) {
-    if (confirmText && !window.confirm(confirmText)) return;
+    if (confirmText && !window.confirm(translateUiString(confirmText))) return;
     setBusyItemId(item.itemId);
     try {
       const res = await fetch("/api/mcdev/release", {
@@ -615,7 +616,7 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
           ) : null}
           <div className="release-item-info">
             <div className="release-item-title-row">
-              <strong>{item.itemName}</strong>
+              <strong data-no-i18n="true">{item.itemName}</strong>
               {previewMode ? (
                 <span className="release-preview-hint-badge">
                   <Eye size={11} aria-hidden="true" />

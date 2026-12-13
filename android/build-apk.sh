@@ -18,8 +18,8 @@ APKSIGNER="$BUILD_TOOLS/apksigner"
 
 OUT_DIR="${1:-$APP_DIR/../release}"
 mkdir -p "$OUT_DIR"
-VERSION_CODE=14
-VERSION_NAME="2.2.0"
+VERSION_CODE=15
+VERSION_NAME="2.3.0"
 FINAL_APK="$OUT_DIR/Luoyue-MCDevManager-Android-v${VERSION_NAME}.apk"
 
 if [ ! -f "$XZ_JAR" ]; then

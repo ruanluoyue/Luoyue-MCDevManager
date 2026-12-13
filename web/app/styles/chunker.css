@@ -11309,3 +11309,270 @@ button.auth-tab-control:disabled {
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
 }
+
+/* ============================================================================
+   Settings -> Basic -> Interface Language Switcher & Auth Gate Locale Picker
+   ============================================================================ */
+.settings-locale-card {
+  gap: 10px;
+}
+
+.settings-locale-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.settings-locale-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.12));
+  background: rgba(120, 120, 128, 0.05);
+  color: var(--apple-ink, #1d1d1f);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.settings-locale-tile:hover {
+  background: rgba(120, 120, 128, 0.11);
+  border-color: rgba(60, 60, 67, 0.2);
+}
+
+.settings-locale-tile.is-selected {
+  background: rgba(0, 122, 255, 0.1);
+  border-color: var(--apple-blue, #007aff);
+  color: var(--apple-blue, #007aff);
+  box-shadow: 0 1px 4px rgba(0, 122, 255, 0.12);
+}
+
+.settings-locale-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.settings-locale-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: rgba(120, 120, 128, 0.13);
+  color: var(--apple-ink-secondary, #52525b);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.settings-locale-tile.is-selected .settings-locale-badge {
+  background: var(--apple-blue, #007aff);
+  color: #ffffff;
+}
+
+.settings-locale-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-locale-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.settings-locale-default {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.14);
+  color: var(--apple-ink-secondary, #636366);
+}
+
+.settings-locale-tile.is-selected .settings-locale-default {
+  background: rgba(0, 122, 255, 0.16);
+  color: var(--apple-blue, #007aff);
+}
+
+.settings-locale-check {
+  color: var(--apple-blue, #007aff);
+  flex-shrink: 0;
+}
+
+.settings-locale-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--apple-ink-muted, #8e8e93);
+}
+
+:root[data-theme="dark"] .settings-locale-tile {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.11);
+  color: #f4f4f5;
+}
+
+:root[data-theme="dark"] .settings-locale-tile:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="dark"] .settings-locale-tile.is-selected {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #60a5fa;
+  color: #93c5fd;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .settings-locale-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .settings-locale-tile.is-selected .settings-locale-badge {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .settings-locale-default {
+  background: rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .settings-locale-tile.is-selected .settings-locale-default {
+  background: rgba(96, 165, 250, 0.22);
+  color: #bfdbfe;
+}
+
+:root[data-theme="dark"] .settings-locale-check {
+  color: #60a5fa;
+}
+
+@media (max-width: 440px) {
+  .settings-locale-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.auth-locale-picker {
+  position: relative;
+}
+
+.auth-locale-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 192px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.14));
+  background: var(--panel, #ffffff);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  display: grid;
+  gap: 2px;
+}
+
+.auth-locale-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--apple-ink, #1d1d1f);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.auth-locale-option:hover {
+  background: rgba(120, 120, 128, 0.1);
+}
+
+.auth-locale-option.is-active {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--apple-blue, #007aff);
+}
+
+.auth-locale-option-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: rgba(120, 120, 128, 0.12);
+  color: var(--apple-ink-secondary, #52525b);
+  font-size: 10px;
+  font-weight: 750;
+  flex-shrink: 0;
+}
+
+.auth-locale-option.is-active .auth-locale-option-code {
+  background: var(--apple-blue, #007aff);
+  color: #ffffff;
+}
+
+.auth-locale-option-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-theme="dark"] .auth-locale-menu {
+  background: #1c1c1e;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] .auth-locale-option {
+  color: #f4f4f5;
+}
+
+:root[data-theme="dark"] .auth-locale-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .auth-locale-option.is-active {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+
+:root[data-theme="dark"] .auth-locale-option-code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .auth-locale-option.is-active .auth-locale-option-code {
+  background: #3b82f6;
+  color: #ffffff;
+}
+

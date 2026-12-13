@@ -6,6 +6,7 @@ import {
   Code2,
   Coins,
   ExternalLink,
+  Globe,
   HardDrive,
   Heart,
   Info,
@@ -59,6 +60,15 @@ import {
   type ApplePaletteId,
   type UiStyleId,
 } from "../lib/ui-style";
+import {
+  APP_LOCALE_CHANGE_EVENT,
+  APP_LOCALE_KEY,
+  APP_LOCALE_OPTIONS,
+  DEFAULT_APP_LOCALE,
+  readAppLocale,
+  type AppLocaleId,
+} from "../lib/i18n/types";
+import { previewAppLocale, saveAppLocale } from "../lib/i18n/runtime";
 
 type ThemeModePreference = "light" | "dark" | "system";
 type SettingsMenuTab = "basic" | "appearance" | "festival" | "about";
@@ -72,8 +82,8 @@ const SETTINGS_MENU_ITEMS: Array<{
   {
     id: "basic",
     label: "基本功能",
-    desc: "统计范围与折算比例",
-    subtitle: "配置联大商品统计范围与钻石人民币显示比例",
+    desc: "统计范围、折算比例与界面语言",
+    subtitle: "配置联大商品统计范围、钻石折算比例与界面显示语言",
   },
   {
     id: "appearance",
@@ -281,11 +291,13 @@ export default function IncomeSettings({
     applePalette: ApplePaletteId;
     themeMode: ThemeModePreference;
     festival: FestivalDecorSettings;
+    locale: AppLocaleId;
   }>({
     style: DEFAULT_UI_STYLE,
     applePalette: DEFAULT_APPLE_PALETTE,
     themeMode: "system",
     festival: DEFAULT_FESTIVAL_DECOR,
+    locale: DEFAULT_APP_LOCALE,
   });
   const committedRef = useRef(false);
   const [draft, setDraft] = useState(String(ratio));
@@ -294,11 +306,13 @@ export default function IncomeSettings({
   const [savedPalette, setSavedPalette] = useState<ApplePaletteId>(DEFAULT_APPLE_PALETTE);
   const [savedThemeMode, setSavedThemeMode] = useState<ThemeModePreference>("system");
   const [savedFestival, setSavedFestival] = useState<FestivalDecorSettings>(DEFAULT_FESTIVAL_DECOR);
+  const [savedLocale, setSavedLocale] = useState<AppLocaleId>(DEFAULT_APP_LOCALE);
   const [resolvedTheme, setResolvedTheme] = useState<ColorTheme>("light");
   const [draftStyle, setDraftStyle] = useState<UiStyleId>(DEFAULT_UI_STYLE);
   const [draftPalette, setDraftPalette] = useState<ApplePaletteId>(DEFAULT_APPLE_PALETTE);
   const [draftThemeMode, setDraftThemeMode] = useState<ThemeModePreference>("system");
   const [draftFestival, setDraftFestival] = useState<FestivalDecorSettings>(DEFAULT_FESTIVAL_DECOR);
+  const [draftLocale, setDraftLocale] = useState<AppLocaleId>(DEFAULT_APP_LOCALE);
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<SettingsMenuTab>("basic");
@@ -397,20 +411,24 @@ export default function IncomeSettings({
       const current = readUiAppearance(window.localStorage);
       const themeMode = readThemePreference();
       const festival = readFestivalDecor(window.localStorage);
+      const locale = readAppLocale(window.localStorage);
       savedAppearanceRef.current = {
         style: current.style,
         applePalette: current.applePalette,
         themeMode,
         festival,
+        locale,
       };
       setSavedStyle(current.style);
       setSavedPalette(current.applePalette);
       setSavedThemeMode(themeMode);
       setSavedFestival(festival);
+      setSavedLocale(locale);
       setDraftStyle(current.style);
       setDraftPalette(current.applePalette);
       setDraftThemeMode(themeMode);
       setDraftFestival(festival);
+      setDraftLocale(locale);
       applyUiAppearance(current.style, current.applePalette);
       setResolvedTheme(applyThemePreference(themeMode));
     };
@@ -421,10 +439,20 @@ export default function IncomeSettings({
         event.key === COLOR_THEME_KEY ||
         event.key === FESTIVAL_DECOR_KEY ||
         event.key === LEGACY_CHRISTMAS_DECOR_KEY ||
+        event.key === APP_LOCALE_KEY ||
         event.key === null
       ) {
         syncAppearance();
       }
+    };
+    const onLocaleChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ locale?: AppLocaleId; preview?: boolean }>).detail;
+      if (detail?.preview) return;
+      if (dialog.current?.open) return;
+      const locale = readAppLocale(window.localStorage);
+      savedAppearanceRef.current = { ...savedAppearanceRef.current, locale };
+      setSavedLocale(locale);
+      setDraftLocale(locale);
     };
     const onMediaChange = () => {
       // Only update resolved theme when following system; never blow away unsaved modal draft!
@@ -437,9 +465,11 @@ export default function IncomeSettings({
     };
     syncAppearance();
     window.addEventListener("storage", onStorage);
+    window.addEventListener(APP_LOCALE_CHANGE_EVENT, onLocaleChange);
     media.addEventListener("change", onMediaChange);
     return () => {
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener(APP_LOCALE_CHANGE_EVENT, onLocaleChange);
       media.removeEventListener("change", onMediaChange);
     };
   }, []);
@@ -467,16 +497,23 @@ export default function IncomeSettings({
     });
   }
 
+  function previewLocale(nextLocale: AppLocaleId) {
+    setDraftLocale(nextLocale);
+    previewAppLocale(nextLocale);
+  }
+
   function handleDialogClose() {
     if (!committedRef.current) {
       const saved = savedAppearanceRef.current;
       applyUiAppearance(saved.style, saved.applePalette);
       setResolvedTheme(applyThemePreference(saved.themeMode));
       window.dispatchEvent(new CustomEvent(FESTIVAL_CHANGE_EVENT, { detail: saved.festival }));
+      previewAppLocale(saved.locale);
       setDraftStyle(saved.style);
       setDraftPalette(saved.applePalette);
       setDraftThemeMode(saved.themeMode);
       setDraftFestival(saved.festival);
+      setDraftLocale(saved.locale);
       setDraftIncludeLobby(includeLobby);
     }
     committedRef.current = false;
@@ -496,6 +533,7 @@ export default function IncomeSettings({
       window.localStorage.setItem(UI_STYLE_KEY, draftStyle);
       window.localStorage.setItem(APPLE_PALETTE_KEY, draftPalette);
       const committedFestival = saveFestivalDecor(draftFestival, window.localStorage);
+      const committedLocale = saveAppLocale(draftLocale, window.localStorage);
       if (draftThemeMode === "system") {
         window.localStorage.removeItem(COLOR_THEME_KEY);
       } else {
@@ -506,11 +544,13 @@ export default function IncomeSettings({
         applePalette: draftPalette,
         themeMode: draftThemeMode,
         festival: committedFestival,
+        locale: committedLocale,
       };
       setSavedStyle(draftStyle);
       setSavedPalette(draftPalette);
       setSavedThemeMode(draftThemeMode);
       setSavedFestival(committedFestival);
+      setSavedLocale(committedLocale);
       applyUiAppearance(draftStyle, draftPalette);
       setResolvedTheme(applyThemePreference(draftThemeMode));
       committedRef.current = true;
@@ -544,17 +584,21 @@ export default function IncomeSettings({
         onClick={() => {
           committedRef.current = false;
           const latestFestival = readFestivalDecor(window.localStorage);
+          const latestLocale = readAppLocale(window.localStorage);
           savedAppearanceRef.current = {
             ...savedAppearanceRef.current,
             festival: latestFestival,
+            locale: latestLocale,
           };
           setSavedFestival(latestFestival);
+          setSavedLocale(latestLocale);
           setDraft(String(ratio));
           setDraftIncludeLobby(includeLobby);
           setDraftStyle(savedStyle);
           setDraftPalette(savedPalette);
           setDraftThemeMode(savedThemeMode);
           setDraftFestival(latestFestival);
+          setDraftLocale(latestLocale);
           setError("");
           setOpen(true);
           dialog.current?.showModal();
@@ -821,6 +865,58 @@ export default function IncomeSettings({
                     {cacheError}
                   </p>
                 ) : null}
+              </div>
+            </section>
+
+            <section
+              className="settings-group"
+              aria-label="语言设置"
+              hidden={activeTab !== "basic"}
+            >
+              <div className="settings-section-head">
+                <span className="settings-section-title">
+                  <Globe size={14} aria-hidden="true" />
+                  界面语言
+                </span>
+                <small>切换应用显示语言，点击实时预览（仅翻译界面，不翻译资源名称、玩家评论与玩家 ID）</small>
+              </div>
+              <div className="settings-card settings-locale-card">
+                <div className="settings-locale-grid" role="radiogroup" aria-label="界面语言">
+                  {APP_LOCALE_OPTIONS.map((opt) => {
+                    const selected = draftLocale === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        data-locale-option={opt.id}
+                        className={`settings-locale-tile ${selected ? "is-selected" : ""}`}
+                        onClick={() => previewLocale(opt.id)}
+                      >
+                        <span className="settings-locale-left">
+                          <span className="settings-locale-badge" data-no-i18n="true">
+                            {opt.codeBadge}
+                          </span>
+                          <span className="settings-locale-name" data-no-i18n="true">
+                            {opt.nativeName}
+                          </span>
+                        </span>
+                        <span className="settings-locale-right">
+                          {opt.id === DEFAULT_APP_LOCALE ? (
+                            <em className="settings-locale-default">默认</em>
+                          ) : null}
+                          {selected ? (
+                            <Check size={14} className="settings-locale-check" aria-hidden="true" />
+                          ) : null}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="settings-locale-note">
+                  仅翻译界面内容；资源名称、玩家评论与玩家 ID 将保留原始文本。
+                </p>
               </div>
             </section>
 

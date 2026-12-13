@@ -1,6 +1,7 @@
 "use client";
 
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { translateUiString } from "../../lib/i18n/runtime";
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -638,7 +639,8 @@ export function Dashboard({
 
   function exportRealtimeIncomePdf() {
     if (!realtimeData || !realtimeItems.length) {
-      window.alert("请先同步实时收益后再导出 PDF。");
+      const msg = "请先同步实时收益后再导出 PDF。";
+      window.alert(typeof translateUiString === "function" ? translateUiString(msg) : msg);
       return;
     }
     try {
@@ -649,11 +651,13 @@ export function Dashboard({
       });
       void Promise.resolve(result).catch((error: unknown) => {
         const message = error instanceof Error ? error.message : String(error);
-        window.alert(`PDF 生成失败：${message}`);
+        const msg = `PDF 生成失败：${message}`;
+        window.alert(typeof translateUiString === "function" ? translateUiString(msg) : msg);
       });
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
-      window.alert(`PDF 生成失败：${message}`);
+      const msg = `PDF 生成失败：${message}`;
+      window.alert(typeof translateUiString === "function" ? translateUiString(msg) : msg);
     }
   }
 
@@ -671,11 +675,13 @@ export function Dashboard({
       });
       void Promise.resolve(result).catch((error: unknown) => {
         const message = error instanceof Error ? error.message : String(error);
-        window.alert(`PDF 生成失败：${message}`);
+        const msg = `PDF 生成失败：${message}`;
+        window.alert(typeof translateUiString === "function" ? translateUiString(msg) : msg);
       });
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
-      window.alert(`PDF 生成失败：${message}`);
+      const msg = `PDF 生成失败：${message}`;
+      window.alert(typeof translateUiString === "function" ? translateUiString(msg) : msg);
     }
   }
 
@@ -956,7 +962,7 @@ export function Dashboard({
               )}
             </div>
             <div>
-              <strong>{displayName}</strong>
+              <strong data-no-i18n="true">{displayName}</strong>
               <span className="account-level" title={developerLevelDisplay}>{developerLevelDisplay}</span>
             </div>
             <BadgeCheck size={18} aria-hidden="true" />
@@ -975,6 +981,7 @@ export function Dashboard({
                     className={`nav-button ${isActive ? "is-active" : ""}`}
                     key={item.id}
                     type="button"
+                    data-nav-id={item.id}
                     title={item.title}
                     aria-label={item.title}
                     aria-current={isActive ? "page" : undefined}
@@ -1001,6 +1008,7 @@ export function Dashboard({
                     className={`nav-button ${isActive ? "is-active" : ""}`}
                     key={item.id}
                     type="button"
+                    data-nav-id={item.id}
                     title={item.title}
                     aria-label={item.title}
                     aria-current={isActive ? "page" : undefined}
@@ -1028,6 +1036,7 @@ export function Dashboard({
                 className={`nav-button ${isActive ? "is-active" : ""}`}
                 key={item.id}
                 type="button"
+                data-nav-id={item.id}
                 title={item.title}
                 aria-label={item.title}
                 aria-current={isActive ? "page" : undefined}
@@ -1455,7 +1464,7 @@ export function Dashboard({
                           <div className={`stream-marker ${isLobbyItem ? "tone-amber" : "tone-green"}`} />
                           <div className="stream-info-col">
                             <div className="stream-title-row">
-                              <strong>{item.itemName}</strong>
+                              <strong data-no-i18n="true">{item.itemName}</strong>
                               {includeLobby ? (
                                 <em className={`source-pill ${isLobbyItem ? "is-lobby" : "is-official"}`}>
                                   {isLobbyItem ? "联大" : "常规"}
@@ -1506,7 +1515,7 @@ export function Dashboard({
                           )}
                           <span className="order-detail-id">ID {selectedRealtimeItem.itemId}</span>
                         </div>
-                        <strong>{selectedRealtimeItem.itemName}</strong>
+                        <strong data-no-i18n="true">{selectedRealtimeItem.itemName}</strong>
                         <div className="order-detail-stats">
                           <div>
                             <span>当日预计</span>
@@ -1532,7 +1541,7 @@ export function Dashboard({
                             {selectedRealtimeOrders.map((order, index) => (
                               <div className="order-row" key={order.orderId || `${selectedRealtimeItem.itemId}-${index}`}>
                                 <div className="order-row-main">
-                                  <strong>{order.productName || selectedRealtimeItem.itemName}</strong>
+                                  <strong data-no-i18n="true">{order.productName || selectedRealtimeItem.itemName}</strong>
                                   <span>
                                     玩家ID {order.playerId || "--"} · 购买时间 {order.time}
                                   </span>
@@ -1866,7 +1875,7 @@ export function Dashboard({
                           >
                             <span className="module-rank">{String(index + 1).padStart(2, "0")}</span>
                             <div className="module-title-block">
-                              <strong>{module.itemName}</strong>
+                              <strong data-no-i18n="true">{module.itemName}</strong>
                               <span>
                                 {module.platform.toUpperCase()} · {formatStatisticsDays(module.days)} · ID {module.itemId}
                               </span>

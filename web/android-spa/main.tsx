@@ -5,6 +5,7 @@ import "../app/globals.css";
 import "./android-adaptive.css";
 import { installAndroidApiBridge } from "./api-bridge";
 import Home from "../app/page";
+import { AppLocaleRuntime } from "../app/components/app-locale-runtime";
 
 // Install real API router + NetEase proxy + Download bridge BEFORE React renders
 installAndroidApiBridge();
@@ -12,6 +13,7 @@ installAndroidApiBridge();
 function AndroidMobileNavOverlay() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [hasDashboard, setHasDashboard] = useState(false);
+  const [activeNavId, setActiveNavId] = useState("overview");
   const [activeTitle, setActiveTitle] = useState("收益概览");
   const [weatherText, setWeatherText] = useState("");
 
@@ -20,6 +22,8 @@ function AndroidMobileNavOverlay() {
       const shell = document.querySelector(".app-shell");
       setHasDashboard(Boolean(shell));
       const activeBtn = document.querySelector<HTMLButtonElement>(".sidebar .nav-button.is-active");
+      const navId = activeBtn?.getAttribute("data-nav-id") || "";
+      if (navId) setActiveNavId(navId);
       const label = activeBtn?.getAttribute("aria-label") || activeBtn?.getAttribute("title") || "";
       if (label) setActiveTitle(label);
       const weatherSpan = document.querySelector<HTMLElement>(".utility-weather span");
@@ -82,14 +86,18 @@ function AndroidMobileNavOverlay() {
       }
       // 3. Close topmost open modal overlay (Mailbox, Account Center, Resource Detail, Release Editor, Lightbox, etc.)
       const closeButtons = Array.from(
-        document.querySelectorAll<HTMLButtonElement>('button[aria-label^="关闭"]'),
+        document.querySelectorAll<HTMLButtonElement>(
+          'button[data-i18n-aria^="关闭"], button[aria-label^="关闭"]',
+        ),
       ).filter((btn) => btn.offsetParent !== null);
       if (closeButtons.length > 0) {
         closeButtons[closeButtons.length - 1].click();
         return true;
       }
       // 4. If not on Overview, return to Overview tab
-      const overviewBtn = document.querySelector<HTMLButtonElement>(".sidebar .nav-button[aria-label='工作台'], .sidebar .nav-button[aria-label='收益概览']");
+      const overviewBtn = document.querySelector<HTMLButtonElement>(
+        ".sidebar .nav-button[data-nav-id='overview'], .sidebar .nav-button[aria-label='工作台'], .sidebar .nav-button[aria-label='收益概览']",
+      );
       if (overviewBtn && !overviewBtn.classList.contains("is-active")) {
         overviewBtn.click();
         return true;
@@ -100,7 +108,16 @@ function AndroidMobileNavOverlay() {
 
   if (!hasDashboard) return null;
 
-  function clickSidebarNav(labels: string[]) {
+  function clickSidebarNav(navKey: string, labels: string[]) {
+    const byId = document.querySelector<HTMLButtonElement>(
+      `.sidebar .nav-button[data-nav-id="${navKey}"]`,
+    );
+    if (byId) {
+      byId.click();
+      setDrawerOpen(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     for (const label of labels) {
       const btn = document.querySelector<HTMLButtonElement>(
         `.sidebar .nav-button[aria-label="${label}"], .sidebar .nav-button[title="${label}"]`,
@@ -154,13 +171,15 @@ function AndroidMobileNavOverlay() {
       <nav className="android-mobile-bottom-nav" aria-label="移动端快捷导航">
         {tabs.map((tab) => {
           const Icon = tab.icon;
-          const isActive = !drawerOpen && tab.match.includes(activeTitle);
+          const isActive =
+            !drawerOpen &&
+            (activeNavId === tab.key || tab.match.includes(activeTitle));
           return (
             <button
               key={tab.key}
               type="button"
               className={isActive ? "is-active" : ""}
-              onClick={() => clickSidebarNav(tab.match)}
+              onClick={() => clickSidebarNav(tab.key, tab.match)}
             >
               <Icon size={19} aria-hidden="true" />
               <span>{tab.label}</span>
@@ -185,6 +204,7 @@ if (rootEl) {
   createRoot(rootEl).render(
     <>
       <Home />
+      <AppLocaleRuntime />
       <AndroidMobileNavOverlay />
     </>,
   );

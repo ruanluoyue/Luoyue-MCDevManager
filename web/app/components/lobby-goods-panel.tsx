@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { translateUiString } from "../../lib/i18n/runtime";
 import {
   AlertTriangle,
   ArrowDown,
@@ -487,7 +488,7 @@ export function LobbyGoodsPanel({ active }: LobbyGoodsPanelProps) {
     busyKey: string;
   }) {
     if (!selectedWork || !params.goodsIds.length) return;
-    if (params.confirmMessage && !window.confirm(params.confirmMessage)) return;
+    if (params.confirmMessage && !window.confirm(translateUiString(params.confirmMessage))) return;
 
     setBusyActionId(params.busyKey);
     try {
@@ -722,7 +723,9 @@ export function LobbyGoodsPanel({ active }: LobbyGoodsPanelProps) {
     if (!selectedWork || !workspace?.appointOnlineTime) return;
     if (
       !window.confirm(
-        `当前预约定时上架时间：${workspace.appointOnlineTime}\n确认取消定时更新吗？取消后可重新设置。`,
+        translateUiString(
+          `当前预约定时上架时间：${workspace.appointOnlineTime}\n确认取消定时更新吗？取消后可重新设置。`,
+        ),
       )
     ) {
       return;
@@ -1098,7 +1101,7 @@ export function LobbyGoodsPanel({ active }: LobbyGoodsPanelProps) {
                 type="button"
                 className="panel-tool"
                 onClick={() => {
-                  if (showDirty && !window.confirm("橱窗排序有未保存修改，确定返回作品列表吗？")) {
+                  if (showDirty && !window.confirm(translateUiString("橱窗排序有未保存修改，确定返回作品列表吗？"))) {
                     return;
                   }
                   setSelectedWork(null);
@@ -1251,7 +1254,7 @@ export function LobbyGoodsPanel({ active }: LobbyGoodsPanelProps) {
                   <article key={work.itemId} className="release-item-card lobby-summary-card">
                     <div className="lobby-summary-main">
                       <div className="lobby-summary-title-row">
-                        <h3 title={work.itemName}>{work.itemName}</h3>
+                        <h3 title={work.itemName} data-no-i18n="true">{work.itemName}</h3>
                         {work.workStatus !== "unknown" ? (
                           <span className={`release-status-badge is-${workMeta.tone}`}>
                             {workMeta.label}

@@ -276,7 +276,7 @@ export function SquareRankPanel({
                     loading="lazy"
                   />
                 ) : null}
-                <span className="square-rank-title" title={entry.title}>
+                <span className="square-rank-title" title={entry.title} data-no-i18n="true">
                   {entry.title}
                 </span>
                 {own ? <span className="square-rank-own-tag">我的作品</span> : null}

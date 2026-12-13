@@ -310,14 +310,14 @@ export function CommunityPanel({
                 <article className="message-row" key={id || `${modId}-${readString(comment, communityTimeKeys, "")}`}>
                   <div className="message-head-block">
                     <div className="message-title-line">
-                      <strong>{readString(comment, ["res_name", "resName"], "未知资源")}</strong>
-                      {modId ? <code className="message-mod-id">ID {modId}</code> : null}
+                      <strong data-no-i18n="true">{readString(comment, ["res_name", "resName"], "未知资源")}</strong>
+                      {modId ? <code className="message-mod-id" data-no-i18n="true">ID {modId}</code> : null}
                     </div>
                     <span className="message-subline">
-                      {readString(comment, ["nickname"], "匿名玩家")} · {formatTime(commentTime, communityReferenceDate)}
+                      <span data-no-i18n="true">{readString(comment, ["nickname"], "匿名玩家")}</span> · {formatTime(commentTime, communityReferenceDate)}
                     </span>
                   </div>
-                  <p className="message-body">{readString(comment, ["user_comment", "userComment"], "无评论内容")}</p>
+                  <p className="message-body" data-no-i18n="true">{readString(comment, ["user_comment", "userComment"], "无评论内容")}</p>
                   {replyList.length > 0 ? (
                     <div className="message-reply-bubble">
                       <CheckCircle2 size={13} className="message-reply-icon" aria-hidden="true" />
@@ -334,7 +334,7 @@ export function CommunityPanel({
                                     ? "再次："
                                     : `第${idx + 1}次：`}
                             </strong>
-                            <span>{text}</span>
+                            <span data-no-i18n="true">{text}</span>
                           </span>
                         ))}
                       </p>
@@ -434,14 +434,14 @@ export function CommunityPanel({
                 <article className="message-row" key={id || `${modId}-${readString(feedback, communityTimeKeys, "")}`}>
                   <div className="message-head-block">
                     <div className="message-title-line">
-                      <strong>{readString(feedback, ["res_name", "resName"], "未知资源")}</strong>
-                      {modId ? <code className="message-mod-id">ID {modId}</code> : null}
+                      <strong data-no-i18n="true">{readString(feedback, ["res_name", "resName"], "未知资源")}</strong>
+                      {modId ? <code className="message-mod-id" data-no-i18n="true">ID {modId}</code> : null}
                     </div>
                     <span className="message-subline">
-                      {readString(feedback, ["commit_nickname", "commitNickname"], "匿名玩家")} · {formatTime(feedbackTime, communityReferenceDate)}
+                      <span data-no-i18n="true">{readString(feedback, ["commit_nickname", "commitNickname"], "匿名玩家")}</span> · {formatTime(feedbackTime, communityReferenceDate)}
                     </span>
                   </div>
-                  <p className="message-body">{readString(feedback, ["content"], "无反馈内容")}</p>
+                  <p className="message-body" data-no-i18n="true">{readString(feedback, ["content"], "无反馈内容")}</p>
                   {replyList.length > 0 ? (
                     <div className="message-reply-bubble">
                       <CheckCircle2 size={13} className="message-reply-icon" aria-hidden="true" />
@@ -458,7 +458,7 @@ export function CommunityPanel({
                                     ? "再次："
                                     : `第${idx + 1}次：`}
                             </strong>
-                            <span>{text}</span>
+                            <span data-no-i18n="true">{text}</span>
                           </span>
                         ))}
                       </p>

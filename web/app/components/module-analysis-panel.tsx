@@ -530,7 +530,7 @@ export function ModuleAnalysisPanel({
                     </span>
                     <span className="analysis-resource-copy">
                       <span className="analysis-resource-title-row">
-                        <strong>{item.itemName}</strong>
+                        <strong data-no-i18n="true">{item.itemName}</strong>
                         {includeLobby ? (
                           <em className={`analysis-source-chip ${item.source === "lobby" ? "is-lobby" : ""}`}>
                             {item.source === "lobby" ? "联大" : "常规"}
@@ -613,7 +613,7 @@ export function ModuleAnalysisPanel({
                     <span className="analysis-resource-index">{String(index + 1).padStart(2, "0")}</span>
                     <div>
                       <div className="analysis-module-name-row">
-                        <strong>{item.itemName}</strong>
+                        <strong data-no-i18n="true">{item.itemName}</strong>
                         {includeLobby ? (
                           <span className={`source-pill ${isLobby ? "is-lobby" : "is-official"}`}>
                             {isLobby ? "联大" : "常规"}

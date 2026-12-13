@@ -466,7 +466,7 @@ export function MailboxModal({
                           <time>{formatShanghaiDateTime(mail.time)}</time>
                         </div>
                         <div className="mailbox-item-row">
-                          <strong className="mailbox-item-title">{mail.title}</strong>
+                          <strong className="mailbox-item-title" data-no-i18n="true">{mail.title}</strong>
                           <ChevronRight size={15} className="mailbox-item-chevron" aria-hidden="true" />
                         </div>
                       </button>
@@ -538,7 +538,7 @@ export function MailboxModal({
                       <span>发件人：{selectedDetail?.sender || "网易开发者平台"}</span>
                       <time>{formatShanghaiDateTime(selectedMail.time)}</time>
                     </div>
-                    <h3>{selectedMail.title}</h3>
+                    <h3 data-no-i18n="true">{selectedMail.title}</h3>
                   </div>
                   <button
                     type="button"
@@ -565,6 +565,7 @@ export function MailboxModal({
                   <div className="mailbox-article-content">
                     <div
                       className="mailbox-html-body"
+                      data-no-i18n="true"
                       dangerouslySetInnerHTML={{ __html: sanitizedDetailHtml }}
                     />
                     {selectedDetail?.extraList.length ? (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { translateUiString } from "../../lib/i18n/runtime";
 import {
   AlertTriangle,
   ArrowRightLeft,
@@ -242,7 +243,9 @@ export function AccountCenterModal({
     }
     if (
       !window.confirm(
-        `确认提交 ${detail.dataMonth}（${detail.platformLabel}）结算申请吗？\n实际预计到账：${formatMoney(detail.actualIncome)}`,
+        translateUiString(
+          `确认提交 ${detail.dataMonth}（${detail.platformLabel}）结算申请吗？\n实际预计到账：${formatMoney(detail.actualIncome)}`,
+        ),
       )
     ) {
       return;
@@ -600,7 +603,7 @@ export function AccountCenterModal({
                               <AccountHistoryAvatar account={acc} size="sm" />
                               <div className="account-switcher-info">
                                 <span className="account-switcher-name">
-                                  <strong>{acc.nickname}</strong>
+                                  <strong data-no-i18n="true">{acc.nickname}</strong>
                                   {isCurrent ? (
                                     <em className="auth-recent-badge is-current">当前</em>
                                   ) : acc.expired ? (

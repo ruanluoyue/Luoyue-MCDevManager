@@ -316,7 +316,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
             )}
             <div className="res-detail-head-copy">
               <div className="res-detail-title-row">
-                <h2 id="res-detail-title">{displayTitle}</h2>
+                <h2 id="res-detail-title" data-no-i18n="true">{displayTitle}</h2>
                 {statusMeta ? (
                   <span className={`release-status-badge is-${statusMeta.tone}`}>
                     {statusMeta.label}
@@ -331,7 +331,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
               </div>
               <div className="res-detail-subtitle">
                 <span>
-                  {displayPlatform} · {displayAuthor}
+                  {displayPlatform} · <span data-no-i18n="true">{displayAuthor}</span>
                 </span>
                 {seed.rank && seed.boardTitle ? (
                   <span className="res-detail-sync-tag">
@@ -558,7 +558,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                 {detail.resList.length > 0 ? (
                   <div className="res-detail-meta-row">
                     <span>当前资源包</span>
-                    <strong title={detail.resList[0].resName}>
+                    <strong title={detail.resList[0].resName} data-no-i18n="true">
                       {detail.resList[0].resName}
                       {detail.resList[0].resSize > 0
                         ? ` (${formatByteSize(detail.resList[0].resSize)})`
@@ -675,12 +675,14 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                   {briefIsDistinct && detail?.brief ? (
                     <div className="res-detail-brief-box">
                       <span>简介</span>
-                      <p>{detail.brief}</p>
+                      <p data-no-i18n="true">{detail.brief}</p>
                     </div>
                   ) : null}
 
                   {detail?.introHtml ? (
-                    <ResourceIntroHtml html={detail.introHtml} />
+                    <div data-no-i18n="true">
+                      <ResourceIntroHtml html={detail.introHtml} />
+                    </div>
                   ) : (
                     <div className="res-detail-empty">
                       <span>
@@ -694,9 +696,9 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                   {detail?.updateSummary || detail?.currentChangeLog ? (
                     <div className="res-detail-changelog">
                       <h4>更新说明</h4>
-                      {detail.updateSummary ? <p>{detail.updateSummary}</p> : null}
+                      {detail.updateSummary ? <p data-no-i18n="true">{detail.updateSummary}</p> : null}
                       {detail.currentChangeLog && detail.currentChangeLog !== detail.updateSummary ? (
-                        <p>{detail.currentChangeLog}</p>
+                        <p data-no-i18n="true">{detail.currentChangeLog}</p>
                       ) : null}
                     </div>
                   ) : null}
@@ -773,7 +775,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                           >
                             <div className="res-detail-comment-head">
                               <div className="res-detail-comment-user">
-                                <strong>{comment.nickname}</strong>
+                                <strong data-no-i18n="true">{comment.nickname}</strong>
                                 {comment.stars > 0 ? renderStarIcons(comment.stars) : null}
                                 {comment.hasReply ? (
                                   <em className="res-detail-replied-pill">已回复</em>
@@ -783,7 +785,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                               </div>
                               <time>{comment.publishTime || "--"}</time>
                             </div>
-                            <p className="res-detail-comment-body">{comment.content}</p>
+                            <p className="res-detail-comment-body" data-no-i18n="true">{comment.content}</p>
                             {comment.replies.length > 0 ? (
                               <div className="res-detail-reply-box-list">
                                 {comment.replies.map((rep, idx) => (
@@ -791,7 +793,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                                     <CheckCircle2 size={12} aria-hidden="true" />
                                     <span>
                                       <b>{comment.replies.length > 1 ? `回复 #${idx + 1}：` : "开发者回复："}</b>
-                                      {rep}
+                                      <span data-no-i18n="true">{rep}</span>
                                     </span>
                                   </div>
                                 ))}
@@ -884,7 +886,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                           >
                             <div className="res-detail-comment-head">
                               <div className="res-detail-comment-user">
-                                <strong>{fb.nickname}</strong>
+                                <strong data-no-i18n="true">{fb.nickname}</strong>
                                 {fb.feedbackType ? (
                                   <em className="res-detail-type-pill">{fb.feedbackType}</em>
                                 ) : null}
@@ -896,7 +898,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                               </div>
                               <time>{fb.publishTime || "--"}</time>
                             </div>
-                            <p className="res-detail-comment-body">{fb.content}</p>
+                            <p className="res-detail-comment-body" data-no-i18n="true">{fb.content}</p>
                             {fb.images && fb.images.length > 0 ? (
                               <div className="res-detail-feedback-pics">
                                 {fb.images.map((src, idx) => {
@@ -923,7 +925,7 @@ export const ResourceDetailModal = memo(function ResourceDetailModal({
                                     <CheckCircle2 size={12} aria-hidden="true" />
                                     <span>
                                       <b>开发者回复：</b>
-                                      {rep}
+                                      <span data-no-i18n="true">{rep}</span>
                                     </span>
                                   </div>
                                 ))}

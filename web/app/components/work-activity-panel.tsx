@@ -612,7 +612,7 @@ export function WorkActivityPanel({ active }: WorkActivityPanelProps) {
                           {mod.candidates.map((cand) => (
                             <li key={cand.itemId} className="activity-item-row">
                               <div className="activity-item-main">
-                                <span title={cand.itemName}>{cand.itemName}</span>
+                                <span title={cand.itemName} data-no-i18n="true">{cand.itemName}</span>
                                 <small>
                                   {cand.priceLabel}
                                   {cand.advObtainNum > 0 ? " · 已含广告计划" : ""}
@@ -651,7 +651,7 @@ export function WorkActivityPanel({ active }: WorkActivityPanelProps) {
                           {mod.reviewingItems.map((item) => (
                             <li key={item.itemId || item.itemName} className="activity-item-row">
                               <div className="activity-item-main">
-                                <span title={item.itemName}>{item.itemName}</span>
+                                <span title={item.itemName} data-no-i18n="true">{item.itemName}</span>
                               </div>
                               <span className="release-status-badge is-info">
                                 <Clock3 size={11} aria-hidden="true" />
@@ -676,7 +676,7 @@ export function WorkActivityPanel({ active }: WorkActivityPanelProps) {
                           {mod.acceptedItems.map((item) => (
                             <li key={item.itemId || item.itemName} className="activity-item-row">
                               <div className="activity-item-main">
-                                <span title={item.itemName}>{item.itemName}</span>
+                                <span title={item.itemName} data-no-i18n="true">{item.itemName}</span>
                               </div>
                               <span className="release-status-badge is-ok">
                                 <CheckCircle2 size={11} aria-hidden="true" />

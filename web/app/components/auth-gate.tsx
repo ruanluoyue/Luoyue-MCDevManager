@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  Check,
   Download,
   Eye,
+  Globe,
   History,
   KeyRound,
   Loader2,
@@ -21,6 +23,17 @@ import {
   X,
 } from "lucide-react";
 import { COLOR_THEME_KEY, resolveColorTheme, type ColorTheme } from "../../lib/color-theme";
+import {
+  APP_LOCALE_CHANGE_EVENT,
+  APP_LOCALE_KEY,
+  APP_LOCALE_OPTIONS,
+  DEFAULT_APP_LOCALE,
+  getAppLocaleOption,
+  readAppLocale,
+  resolveAppLocale,
+  type AppLocaleId,
+} from "../../lib/i18n/types";
+import { saveAppLocale } from "../../lib/i18n/runtime";
 import {
   formatAccountSubtitle,
   formatLoginSourceLabel,
@@ -69,6 +82,90 @@ export function AccountHistoryAvatar({
         getAccountInitials(account.nickname)
       )}
     </span>
+  );
+}
+
+function AuthLocaleSwitcher() {
+  const [locale, setLocale] = useState<AppLocaleId>(DEFAULT_APP_LOCALE);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sync = () => setLocale(readAppLocale(window.localStorage));
+    const onCustom = (event: Event) => {
+      const detail = (event as CustomEvent<{ locale?: AppLocaleId }>).detail;
+      setLocale(detail?.locale ? resolveAppLocale(detail.locale) : readAppLocale(window.localStorage));
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === APP_LOCALE_KEY || event.key === null) sync();
+    };
+    const onDocClick = (event: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    sync();
+    window.addEventListener(APP_LOCALE_CHANGE_EVENT, onCustom);
+    window.addEventListener("storage", onStorage);
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener(APP_LOCALE_CHANGE_EVENT, onCustom);
+      window.removeEventListener("storage", onStorage);
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  const currentOpt = getAppLocaleOption(locale);
+
+  return (
+    <div className="auth-locale-picker" ref={wrapRef}>
+      <button
+        className={`auth-theme-toggle auth-locale-trigger ${menuOpen ? "is-open" : ""}`}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={menuOpen}
+        aria-label="切换界面语言"
+        title="切换界面语言"
+        onClick={() => setMenuOpen((prev) => !prev)}
+      >
+        <Globe size={15} aria-hidden="true" />
+        <span data-no-i18n="true">{currentOpt.shortLabel}</span>
+      </button>
+      {menuOpen ? (
+        <div className="auth-locale-menu" role="listbox" aria-label="界面语言">
+          {APP_LOCALE_OPTIONS.map((opt) => {
+            const active = opt.id === locale;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="option"
+                aria-selected={active}
+                className={`auth-locale-option ${active ? "is-active" : ""}`}
+                onClick={() => {
+                  saveAppLocale(opt.id, window.localStorage);
+                  setLocale(opt.id);
+                  setMenuOpen(false);
+                }}
+              >
+                <span className="auth-locale-option-code" data-no-i18n="true">
+                  {opt.codeBadge}
+                </span>
+                <span className="auth-locale-option-name" data-no-i18n="true">
+                  {opt.nativeName}
+                </span>
+                {active ? <Check size={13} aria-hidden="true" /> : null}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -210,6 +307,7 @@ export function AuthGate({
             <span>{festivalEnabled ? `${festivalShortName}开` : "节日"}</span>
           </button>
         ) : null}
+        <AuthLocaleSwitcher />
         <AuthThemeToggle />
       </div>
       <section className="auth-hero">
@@ -335,7 +433,7 @@ export function AuthGate({
                         <AccountHistoryAvatar account={account} size="md" />
                         <span className="auth-recent-info">
                           <span className="auth-recent-name-row">
-                            <strong>{account.nickname}</strong>
+                            <strong data-no-i18n="true">{account.nickname}</strong>
                             {account.expired ? (
                               <em className="auth-recent-badge is-expired">已过期</em>
                             ) : index === 0 ? (
@@ -343,7 +441,7 @@ export function AuthGate({
                             ) : null}
                           </span>
                           <span className="auth-recent-meta">
-                            <span>{subtitle}</span>
+                            <span data-no-i18n="true">{subtitle}</span>
                             {relTime ? (
                               <>
                                 <i aria-hidden="true">·</i>
