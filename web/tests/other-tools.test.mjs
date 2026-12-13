@@ -1163,7 +1163,7 @@ test("Four-festival easter-egg decor (Christmas/Halloween/Spring/Mid-Autumn) wir
   assert.match(settingsSrc, /杂项信息/);
   assert.match(settingsSrc, /落月 \/ 小阮/);
   assert.match(settingsSrc, /落月_Luoyue/);
-  assert.match(settingsSrc, /yueluo865-bit/);
+  assert.match(settingsSrc, /ruanluoyue/);
   assert.match(settingsSrc, /开启节日装饰效果/);
   assert.match(settingsSrc, /选择节日主题/);
   assert.match(settingsSrc, /summonFestivalFlyby/);

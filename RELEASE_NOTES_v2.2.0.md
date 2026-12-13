@@ -1,6 +1,6 @@
 全平台统一升级至 **`v2.2.0`**！本次重点带来**全新流金弯月彩蛋萌娃应用图标**与**安卓端偏好设置持久化彻底修复**，并完整延续多账号历史快速切换功能。
 
-本次为独立新版本发布，**所有历史版本（[`v1.0.5`](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases/tag/v1.0.5)、[`v1.0.4`](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases/tag/v1.0.4)）均完整保留**，可随时在 [Releases 历史列表](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases) 查看与回退。
+本次为独立新版本发布，**所有历史版本（[`v1.0.5`](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases/tag/v1.0.5)、[`v1.0.4`](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases/tag/v1.0.4)）均完整保留**，可随时在 [Releases 历史列表](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases) 查看与回退。
 
 ## 下载对应平台安装包
 

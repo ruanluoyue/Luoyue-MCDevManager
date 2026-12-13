@@ -1,6 +1,6 @@
 全平台统一升级至 **`v2.3.0`**！本次重点带来**全平台 10 国界面多语言切换功能**，全部文案结合网易我的世界开发者业务语境精心校对，拒绝生硬机翻，并严格保持资源名称、玩家评论与玩家 ID 原文不变。
 
-本次为独立新版本发布，**所有历史版本（[`v2.2.0`](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases/tag/v2.2.0)、[`v1.0.5`](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases/tag/v1.0.5)、[`v1.0.4`](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases/tag/v1.0.4)）均完整保留**，可随时在 [Releases 历史列表](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases) 查看与下载。
+本次为独立新版本发布，**所有历史版本（[`v2.2.0`](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases/tag/v2.2.0)、[`v1.0.5`](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases/tag/v1.0.5)、[`v1.0.4`](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases/tag/v1.0.4)）均完整保留**，可随时在 [Releases 历史列表](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases) 查看与下载。
 
 ## 下载对应平台安装包
 

@@ -1255,14 +1255,14 @@ export default function IncomeSettings({
                   </a>
                   <a
                     className="about-author-tile is-link"
-                    href="https://github.com/yueluo865-bit"
+                    href="https://github.com/ruanluoyue"
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="前往 GitHub 查看 yueluo865-bit"
+                    title="前往 GitHub 查看 ruanluoyue"
                   >
                     <span>GitHub</span>
                     <strong>
-                      yueluo865-bit
+                      ruanluoyue
                       <ExternalLink size={12} aria-hidden="true" />
                     </strong>
                   </a>

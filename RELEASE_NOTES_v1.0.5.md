@@ -1,4 +1,4 @@
-全平台迎来 **多账号历史保留与快速切换** 更新！本次为独立新版本发布，**历史版本（如 [`v1.0.4`](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases/tag/v1.0.4)）已完整保留**，可随时在 [Releases 列表](https://github.com/yueluo865-bit/Luoyue-MCDevManager/releases) 查看与回退。
+全平台迎来 **多账号历史保留与快速切换** 更新！本次为独立新版本发布，**历史版本（如 [`v1.0.4`](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases/tag/v1.0.4)）已完整保留**，可随时在 [Releases 列表](https://github.com/ruanluoyue/Luoyue-MCDevManager/releases) 查看与回退。
 
 ## 下载对应平台安装包
 

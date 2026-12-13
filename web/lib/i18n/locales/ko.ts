@@ -76,7 +76,7 @@ export const dictionary: LocaleDictionary = {
   "关": "끔",
   "作者与项目信息": "제작자 및 프로젝트 정보",
   "前往 B站 查看 落月_Luoyue 主页": "Bilibili에서 落月_Luoyue 프로필 보기",
-  "前往 GitHub 查看 yueluo865-bit": "GitHub에서 yueluo865-bit 보기",
+  "前往 GitHub 查看 ruanluoyue": "GitHub에서 ruanluoyue 보기",
   "落月小彩蛋": "Luoyue 미니 이스터에그",
   "哈？": "응?",
   "数据与功能来源": "데이터 및 기능 출처",
