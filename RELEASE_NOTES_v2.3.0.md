@@ -6,7 +6,7 @@
 
 | 平台 | 推荐安装包 | 大小 | 说明 |
 | :--- | :--- | :---: | :--- |
-| **macOS（M 系列芯片）** | `Luoyue-MCDevManager-macOS-arm64-v2.3.0.dmg` | 165.20 MB | Apple Silicon 原生包，新增 10 国界面语言、流金弯月图标、多账号切换与内置 7-Zip / FFmpeg |
+| **macOS（M 系列芯片）** | `Luoyue-MCDevManager-macOS-arm64-v2.3.0.dmg` | 165.32 MB | Apple Silicon 原生包，新增 10 国界面语言、流金弯月图标、多账号切换与内置 7-Zip / FFmpeg |
 | **Windows（Intel / AMD 64 位）** | `Luoyue-MCDevManager-Windows-x64-v2.3.0.zip` | 180.35 MB | 免安装绿色版，解压即用，内置全套 10 国语言包 |
 | **Windows（ARM64 / Mac 虚拟机）** | `Luoyue-MCDevManager-Windows-arm64-v2.3.0.zip` | 180.49 MB | 原生 ARM64 构建，专为 Apple Silicon Mac 的 Parallels / VMware Windows 11 虚拟机与骁龙本优化 |
 | **Android（手机 / 平板）** | `Luoyue-MCDevManager-Android-v2.3.0.apk` | 4.01 MB | `versionCode=15`，同签名直接覆盖升级 `v2.2.0` / `v2.0.x`（保留已下载的 66 MB Chunker 引擎、设置与历史账号）；新增 10 国语言并原生持久化 |
@@ -53,9 +53,9 @@
 ## SHA-256 校验值
 
 ```text
-da4c692eb4053fd5559daa2ea655b3b6804ec2a2770c377b8aea90000cbc5eec  Luoyue-MCDevManager-macOS-arm64-v2.3.0.dmg
-0b81a146dac4b00f8eade38fb74ef1a3003653a2953f33ddbf5cf531311d75da  Luoyue-MCDevManager-Windows-x64-v2.3.0.zip
-7e4786103cb9b136a33798fc05200bcb8be5180b90befc753ae994b2a0137849  Luoyue-MCDevManager-Windows-arm64-v2.3.0.zip
-72f94ac9a4d15deca185b4bd3ff142a280f56914fa97c03c7f968c15cdfeb208  Luoyue-MCDevManager-Android-v2.3.0.apk
-534f86fdc6e75040a0511e22f0af99b408501e3c25dde1a5e09a15a161be95ff  Luoyue-MCDevManager-Web-v2.3.0.zip
+268c76b5fc7a9da20f578ad61564f31844a58e3ef491e73722206d9e57e27450  Luoyue-MCDevManager-macOS-arm64-v2.3.0.dmg
+d9b76f8ceaabfe63ea0b05ed3d35b97eb3ef4580687342e7ceb860c195d9c9e1  Luoyue-MCDevManager-Windows-x64-v2.3.0.zip
+28f2e6ff4b78d57593429b237ceddfdc56eeb3bdc416429ab9d32d3f201f71a6  Luoyue-MCDevManager-Windows-arm64-v2.3.0.zip
+a694ce71890a4db1c2d9756429ecfb3d47e107ba8865af219184c342f52d5539  Luoyue-MCDevManager-Android-v2.3.0.apk
+901ce92f99147eef29e894cf9264c599232aaaec6fc3fe582b7dc780024dba5d  Luoyue-MCDevManager-Web-v2.3.0.zip
 ```
