@@ -266,6 +266,9 @@ test("settings places language switcher at bottom of Basic tab and Android persi
   assert.match(androidMainSrc, /AppLocaleRuntime/);
 
   // Resource names, player comments, and player nicknames must carry data-no-i18n="true"
+  // and nicknames inside .message-subline must use inline <bdi> (never nested <span> which hits .message-row span { display: block }).
   assert.match(communitySrc, /data-no-i18n="true">\{readString\(comment, \["res_name"/);
   assert.match(communitySrc, /data-no-i18n="true">\{readString\(comment, \["user_comment"/);
+  assert.match(communitySrc, /<bdi data-no-i18n="true">\{readString\(comment, \["nickname"/);
+  assert.match(communitySrc, /<bdi data-no-i18n="true">\{readString\(feedback, \["commit_nickname"/);
 });

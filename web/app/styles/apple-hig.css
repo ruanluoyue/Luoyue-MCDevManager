@@ -2843,6 +2843,14 @@ button:active:not(:disabled) {
   font-variant-numeric: tabular-nums;
 }
 
+.message-row .message-subline span,
+.message-row .message-subline bdi {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
 .message-row .message-body {
   margin: 0;
   font-size: 14.5px;

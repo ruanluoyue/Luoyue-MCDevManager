@@ -314,7 +314,7 @@ export function CommunityPanel({
                       {modId ? <code className="message-mod-id" data-no-i18n="true">ID {modId}</code> : null}
                     </div>
                     <span className="message-subline">
-                      <span data-no-i18n="true">{readString(comment, ["nickname"], "匿名玩家")}</span> · {formatTime(commentTime, communityReferenceDate)}
+                      <bdi data-no-i18n="true">{readString(comment, ["nickname"], "匿名玩家")}</bdi> · {formatTime(commentTime, communityReferenceDate)}
                     </span>
                   </div>
                   <p className="message-body" data-no-i18n="true">{readString(comment, ["user_comment", "userComment"], "无评论内容")}</p>
@@ -438,7 +438,7 @@ export function CommunityPanel({
                       {modId ? <code className="message-mod-id" data-no-i18n="true">ID {modId}</code> : null}
                     </div>
                     <span className="message-subline">
-                      <span data-no-i18n="true">{readString(feedback, ["commit_nickname", "commitNickname"], "匿名玩家")}</span> · {formatTime(feedbackTime, communityReferenceDate)}
+                      <bdi data-no-i18n="true">{readString(feedback, ["commit_nickname", "commitNickname"], "匿名玩家")}</bdi> · {formatTime(feedbackTime, communityReferenceDate)}
                     </span>
                   </div>
                   <p className="message-body" data-no-i18n="true">{readString(feedback, ["content"], "无反馈内容")}</p>
