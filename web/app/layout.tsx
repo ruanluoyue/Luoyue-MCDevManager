@@ -13,15 +13,15 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/icons/icon-192.png?v=2.3.0", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png?v=2.3.0", sizes: "512x512", type: "image/png" },
+      { url: "/icons/icon-192.png?v=2.4.0", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png?v=2.4.0", sizes: "512x512", type: "image/png" },
       { url: "/favicon.svg?v=luoyue-20260731", type: "image/svg+xml" },
     ],
-    shortcut: "/icons/icon-192.png?v=2.3.0",
+    shortcut: "/icons/icon-192.png?v=2.4.0",
     apple: [
-      { url: "/apple-touch-icon.png?v=2.3.0", sizes: "180x180", type: "image/png" },
-      { url: "/icons/icon-167.png?v=2.3.0", sizes: "167x167", type: "image/png" },
-      { url: "/icons/icon-152.png?v=2.3.0", sizes: "152x152", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=2.4.0", sizes: "180x180", type: "image/png" },
+      { url: "/icons/icon-167.png?v=2.4.0", sizes: "167x167", type: "image/png" },
+      { url: "/icons/icon-152.png?v=2.4.0", sizes: "152x152", type: "image/png" },
     ],
   },
 };

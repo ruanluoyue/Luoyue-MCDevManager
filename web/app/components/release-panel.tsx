@@ -16,6 +16,7 @@ import {
   FileUp,
   FlaskConical,
   FolderKanban,
+  Gauge,
   LayoutList,
   Loader2,
   Monitor,
@@ -39,10 +40,13 @@ import {
 import {
   defaultPriTypeForPackageKind,
   DIAMOND_PRICE_TIERS,
+  findQuotaForPriType,
   formatReviewElapsed,
+  formatSubmissionQuotaText,
   formatWorkPrice,
   getAvailableWorkActions,
   getPriTypeLabel,
+  getSubmissionQuotaPoolLabel,
   getWorkStatusMeta,
   normalizeWorkStatus,
   PE_PRI_TYPE_FALLBACK,
@@ -50,6 +54,7 @@ import {
   type ReleaseConstsData,
   type ReleaseFeedbackItem,
   type ReleaseResourceItem,
+  type ReleaseSubmissionQuotaItem,
   type SelfTestUploadHandoff,
   type WorkItemStatus,
 } from "../../lib/mcdev-release-types";
@@ -80,6 +85,8 @@ const STATUS_FILTER_PILLS: Array<{ key: "all" | WorkItemStatus; label: string }>
 export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: ReleasePanelProps) {
   const [items, setItems] = useState<ReleaseResourceItem[]>([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [quotaList, setQuotaList] = useState<ReleaseSubmissionQuotaItem[]>([]);
+  const [quotaLoading, setQuotaLoading] = useState(false);
   const [priFilter, setPriFilter] = useState<number>(0);
   const [statusFilter, setStatusFilter] = useState<"all" | WorkItemStatus>("all");
   const [viewMode, setViewMode] = useState<"grouped" | "list">("grouped");
@@ -180,6 +187,26 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
     }
   }, [consts, constsLoading]);
 
+  const loadQuota = useCallback(async () => {
+    setQuotaLoading(true);
+    try {
+      const res = await fetch("/api/mcdev/release?action=quota&category=pe", {
+        credentials: "same-origin",
+      });
+      const payload = (await res.json()) as {
+        ok?: boolean;
+        quotaList?: ReleaseSubmissionQuotaItem[];
+      };
+      if (res.ok && payload.ok && Array.isArray(payload.quotaList)) {
+        setQuotaList(payload.quotaList);
+      }
+    } catch {
+      // Non-fatal; keep existing quota snapshot
+    } finally {
+      setQuotaLoading(false);
+    }
+  }, []);
+
   const loadList = useCallback(async (fresh = false) => {
     setIsLoading(true);
     setErrorMsg("");
@@ -192,6 +219,7 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
         ok?: boolean;
         items?: ReleaseResourceItem[];
         count?: number;
+        quotaList?: ReleaseSubmissionQuotaItem[];
         error?: string;
       };
       if (!res.ok || !payload.ok) {
@@ -199,6 +227,9 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
       }
       setItems(payload.items || []);
       setTotalCount(payload.count || 0);
+      if (Array.isArray(payload.quotaList)) {
+        setQuotaList(payload.quotaList);
+      }
     } catch (error) {
       setErrorMsg(error instanceof Error ? error.message : "加载 PE 资源列表失败");
     } finally {
@@ -404,8 +435,19 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
         }),
         credentials: "same-origin",
       });
-      const payload = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !payload.ok) throw new Error(payload.error || "提交审核失败");
+      const payload = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        quotaExceeded?: boolean;
+        quotaUsed?: number;
+        quotaLimit?: number;
+      };
+      if (!res.ok || !payload.ok) {
+        if (payload.quotaExceeded) {
+          void loadQuota();
+        }
+        throw new Error(payload.error || "提交审核失败");
+      }
       const name = reviewModal.item.itemName;
       setReviewModal(null);
       showToast(`已将「${name}」提交官方审核`);
@@ -955,6 +997,59 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
         </div>
       ) : null}
 
+      {/* Official Submission Quota Bar (NetEase items/submission-quota) */}
+      {quotaList.length > 0 ? (
+        <div className="release-quota-bar" role="status" aria-label="提审次数限制">
+          <div className="release-quota-head">
+            <Gauge size={14} aria-hidden="true" />
+            <span>提审次数限制</span>
+          </div>
+          <div className="release-quota-chips">
+            {quotaList.map((q) => {
+              const pct = !q.unlimited && q.limit > 0 ? Math.min(100, (q.used / q.limit) * 100) : 0;
+              const toneClass = q.unlimited
+                ? "is-unlimited"
+                : q.exhausted
+                  ? "is-exhausted"
+                  : pct >= 80
+                    ? "is-warn"
+                    : "is-normal";
+              return (
+                <div className={`release-quota-chip ${toneClass}`} key={`${q.platform}-${q.pool}`}>
+                  <div className="release-quota-chip-top">
+                    <strong>{getSubmissionQuotaPoolLabel(q.pool)}</strong>
+                    <span className="release-quota-text">{formatSubmissionQuotaText(q)}</span>
+                    {!q.unlimited ? (
+                      q.exhausted ? (
+                        <em className="release-quota-tag is-exhausted">已达上限</em>
+                      ) : (
+                        <em className="release-quota-tag">剩余 {q.remaining} 次</em>
+                      )
+                    ) : null}
+                  </div>
+                  {!q.unlimited ? (
+                    <span className="release-quota-track" aria-hidden="true">
+                      <span className="release-quota-fill" style={{ width: `${pct.toFixed(1)}%` }} />
+                    </span>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            className="release-quota-refresh"
+            disabled={quotaLoading || isLoading}
+            title="刷新提审配额"
+            aria-label="刷新提审配额"
+            onClick={() => void loadQuota()}
+          >
+            <RefreshCw size={12} className={quotaLoading ? "is-spinning" : ""} aria-hidden="true" />
+            <span>刷新配额</span>
+          </button>
+        </div>
+      ) : null}
+
       {/* Clean 3-Row Filter Bar: Top Search + View Switcher, Aligned Resource Type & Status Rows */}
       <div className="release-toolbar-stack">
         {/* Row 1: Search Box + View Switcher (stays crisp at any window width) */}
@@ -1114,6 +1209,8 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
           constsLoading={constsLoading}
           boundBuild={editorState.boundBuild}
           defaultPriType={editorState.defaultPriType}
+          quotaList={quotaList}
+          onQuotaRefresh={() => void loadQuota()}
           onClose={() => setEditorState(null)}
           onSaved={(msg) => {
             setEditorState(null);
@@ -1199,6 +1296,31 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
               </button>
             </header>
             <div className="release-dialog-body">
+              {(() => {
+                const matchedQuota = findQuotaForPriType(quotaList, reviewModal.item.priType);
+                if (!matchedQuota) return null;
+                const poolLabel = getSubmissionQuotaPoolLabel(matchedQuota.pool);
+                const quotaText = formatSubmissionQuotaText(matchedQuota);
+                return (
+                  <div
+                    className={`release-review-quota-callout ${matchedQuota.exhausted ? "is-exhausted" : matchedQuota.unlimited ? "is-unlimited" : ""}`}
+                    role="status"
+                  >
+                    {matchedQuota.exhausted ? (
+                      <AlertTriangle size={14} aria-hidden="true" />
+                    ) : (
+                      <Gauge size={14} aria-hidden="true" />
+                    )}
+                    <span>
+                      {matchedQuota.exhausted
+                        ? `当前提审配额（${poolLabel}）已达上限（${matchedQuota.used} / ${matchedQuota.limit}），提交审核可能会被官方拦截。`
+                        : matchedQuota.unlimited
+                          ? `当前提审配额（${poolLabel}）：${quotaText}`
+                          : `当前提审配额（${poolLabel}）：${quotaText}（剩余 ${matchedQuota.remaining} 次）`}
+                    </span>
+                  </div>
+                );
+              })()}
               <label className="release-field">
                 <span>提审说明（给审核员查看，选填）</span>
                 <textarea

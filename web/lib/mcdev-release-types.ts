@@ -93,6 +93,7 @@ export const PE_PRI_TYPE_FALLBACK: PeCommonOption[] = [
 ];
 
 export const PE_PRI_TYPE_LOBBY = 6;
+export const PE_PRI_TYPE_SKIN = 4;
 export const PE_PRI_TYPE_ADDON = 2;
 export const PE_PRI_TYPE_PREREQUISITE = 9;
 export const PE_VIDEO_COVER_CHANNEL_ID = 7;
@@ -837,6 +838,117 @@ export function validatePeWorkForm(input: PeWorkValidationInput): string | null 
     }
   }
 
+  return null;
+}
+
+export interface ReleaseSubmissionQuotaItem {
+  platform: string;
+  pool: string;
+  used: number;
+  limit: number;
+  remaining: number | null;
+  unlimited: boolean;
+  exhausted: boolean;
+}
+
+export const SUBMISSION_QUOTA_POOL_LABELS: Record<string, string> = {
+  skin: "皮肤类",
+  non_skin: "非皮肤类",
+};
+
+export function getSubmissionQuotaPoolLabel(pool: string): string {
+  const key = String(pool || "").trim();
+  return SUBMISSION_QUOTA_POOL_LABELS[key] || key || "通用";
+}
+
+export function getSubmissionQuotaPoolForPriType(priType: number): "skin" | "non_skin" {
+  return priType === PE_PRI_TYPE_SKIN ? "skin" : "non_skin";
+}
+
+export function parseSubmissionQuotaList(rawPayload: unknown): ReleaseSubmissionQuotaItem[] {
+  const root =
+    rawPayload && typeof rawPayload === "object" && !Array.isArray(rawPayload)
+      ? (rawPayload as Record<string, unknown>)
+      : {};
+  const data =
+    root.data && typeof root.data === "object" && !Array.isArray(root.data)
+      ? (root.data as Record<string, unknown>)
+      : root;
+  const rawList = Array.isArray(data.quota_list)
+    ? data.quota_list
+    : Array.isArray(root.quota_list)
+      ? root.quota_list
+      : [];
+
+  const out: ReleaseSubmissionQuotaItem[] = [];
+  const seen = new Set<string>();
+  for (const entry of rawList) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+    const rec = entry as Record<string, unknown>;
+    const platform = typeof rec.platform === "string" && rec.platform.trim() ? rec.platform.trim() : "pe";
+    const pool = typeof rec.pool === "string" && rec.pool.trim() ? rec.pool.trim() : "";
+    if (!pool) continue;
+    const key = `${platform}-${pool}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const rawUsed = Number(rec.used);
+    const rawLimit = Number(rec.limit);
+    const used = Number.isFinite(rawUsed) && rawUsed >= 0 ? Math.floor(rawUsed) : 0;
+    const limit = Number.isFinite(rawLimit) && rawLimit >= 0 ? Math.floor(rawLimit) : 0;
+    const unlimited = limit === 0;
+    const remaining = unlimited ? null : Math.max(0, limit - used);
+    const exhausted = !unlimited && used >= limit;
+
+    out.push({
+      platform,
+      pool,
+      used,
+      limit,
+      remaining,
+      unlimited,
+      exhausted,
+    });
+  }
+  return out;
+}
+
+export function findQuotaForPriType(
+  quotaList: readonly ReleaseSubmissionQuotaItem[],
+  priType: number,
+): ReleaseSubmissionQuotaItem | null {
+  if (!quotaList.length) return null;
+  const targetPool = getSubmissionQuotaPoolForPriType(priType);
+  return quotaList.find((q) => q.pool === targetPool) ?? null;
+}
+
+export function formatSubmissionQuotaText(item: Pick<ReleaseSubmissionQuotaItem, "used" | "limit" | "unlimited">): string {
+  if (item.unlimited || item.limit === 0) return "不限制";
+  return `已用 ${item.used} / 上限 ${item.limit}`;
+}
+
+export function extractQuotaExceededFromError(
+  rawPayload: unknown,
+): { used: number; limit: number } | null {
+  const root =
+    rawPayload && typeof rawPayload === "object" && !Array.isArray(rawPayload)
+      ? (rawPayload as Record<string, unknown>)
+      : {};
+  const data =
+    root.data && typeof root.data === "object" && !Array.isArray(root.data)
+      ? (root.data as Record<string, unknown>)
+      : null;
+
+  for (const src of [root, data]) {
+    if (!src) continue;
+    if (src.used !== undefined && src.used !== null && src.limit !== undefined && src.limit !== null) {
+      const used = Number(src.used);
+      const limit = Number(src.limit);
+      if (Number.isFinite(used) && Number.isFinite(limit)) {
+        return { used: Math.max(0, Math.floor(used)), limit: Math.max(0, Math.floor(limit)) };
+      }
+    }
+  }
   return null;
 }
 

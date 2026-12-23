@@ -25,15 +25,15 @@
 
 ## 快速下载与安装
 
-前往本仓库右侧 **[Releases 最新版页面](../../releases/latest)** 下载对应平台安装包，也可在 **[全部历史版本](../../releases)** 中随时回看与下载往期版本（如 `v2.2.0`、`v1.0.5`、`v1.0.4`）：
+前往本仓库右侧 **[Releases 最新版页面](../../releases/latest)** 下载对应平台安装包，也可在 **[全部历史版本](../../releases)** 中随时回看与下载往期版本（如 `v2.3.0`、`v2.2.0`、`v1.0.5`、`v1.0.4`）：
 
 | 平台版本 | 文件名 | 大小 | 适用设备与特性 |
 | :--- | :--- | :---: | :--- |
-| **macOS 桌面 App** | `Luoyue-MCDevManager-macOS-arm64-v2.3.0.dmg` | ~166 MB | Apple Silicon（M 系列芯片）Mac；新增 10 国多语言界面切换、流金弯月萌娃图标、多账号快速切换与原生登录窗口 |
-| **Windows x64 App** | `Luoyue-MCDevManager-Windows-x64-v2.3.0.zip` | ~180 MB | 标准 Intel / AMD 64 位 Windows 10/11；免安装，解压后双击 `Luoyue MCDevManager.exe` 即用，内置 10 国语言 |
-| **Windows ARM64 App** | `Luoyue-MCDevManager-Windows-arm64-v2.3.0.zip` | ~180 MB | **Apple Silicon Mac 上的 Parallels / VMware Windows 11 ARM 虚拟机**及骁龙 ARM 笔记本（原生零转译） |
-| **Android 手机/平板 APK** | `Luoyue-MCDevManager-Android-v2.3.0.apk` | ~4.0 MB | Android ARM64 手机与平板；10 国多语言切换（原生持久化不重置）、全新自适应图标、多账号快速切换与按需下载 Chunker |
-| **Web 本地开源版** | `Luoyue-MCDevManager-Web-v2.3.0.zip` | ~168 MB | macOS / Windows / Linux 通用；内置便携 Node.js，双击脚本即可在 `http://localhost:3000` 运行，支持 10 国语言 |
+| **macOS 桌面 App** | `Luoyue-MCDevManager-macOS-arm64-v2.4.0.dmg` | ~166 MB | Apple Silicon（M 系列芯片）Mac；新增提审次数限制展示与预警、10 国多语言、流金弯月图标、多账号快速切换 |
+| **Windows x64 App** | `Luoyue-MCDevManager-Windows-x64-v2.4.0.zip` | ~180 MB | 标准 Intel / AMD 64 位 Windows 10/11；免安装，解压后双击 `Luoyue MCDevManager.exe` 即用，内置提审配额与 10 国语言 |
+| **Windows ARM64 App** | `Luoyue-MCDevManager-Windows-arm64-v2.4.0.zip` | ~180 MB | **Apple Silicon Mac 上的 Parallels / VMware Windows 11 ARM 虚拟机**及骁龙 ARM 笔记本（原生零转译） |
+| **Android 手机/平板 APK** | `Luoyue-MCDevManager-Android-v2.4.0.apk` | ~4.0 MB | Android ARM64 手机与平板；新增提审次数限制、10 国多语言原生持久化、全新自适应图标、多账号快速切换与按需 Chunker |
+| **Web 本地开源版** | `Luoyue-MCDevManager-Web-v2.4.0.zip` | ~168 MB | macOS / Windows / Linux 通用；内置便携 Node.js，双击脚本即可在 `http://localhost:3000` 运行 |
 
 ### 安装注意事项
 
@@ -107,6 +107,7 @@
 
 ![PE 资源发布管理](./docs/images/06-release.png)
 
+- **提审次数限制实时读取与预警（v2.4.0 新增）**：直连网易官方 `items/submission-quota` 接口，在发布页顶部按「非皮肤类 / 皮肤类」实时展示已用、上限、剩余次数与进度条；提审弹窗及编辑器保存提审确认框均会自动匹配对应池并提示超限预警。
 - **三行式清爽筛选栏**：搜索框 + 分组/平铺视图切换独占首行，资源类型与发布状态独立成行，窄屏也整齐不错位。
 - **全流程作品管理**：支持新建 PE 资源（含富文本编辑、图片裁切器、折扣与联机房间配置、PC 端同步）、**编辑 / 换包、官方档位调价、申请/取消自测、提交/撤回审核、催促审核（实时显示已审核时长）、定时上架、查看审核反馈记录**及线上效果预览。
 

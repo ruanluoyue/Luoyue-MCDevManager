@@ -11,6 +11,7 @@ import {
   FileText,
   Film,
   Gamepad2,
+  Gauge,
   Image as ImageIcon,
   Info,
   Layers,
@@ -35,8 +36,11 @@ import {
   DIAMOND_PRICE_TIERS,
   EMERALD_PRICE_REJECTED_MESSAGE,
   extractRecommendTagIds,
+  findQuotaForPriType,
   formatDiscountFold,
   formatReviewElapsed,
+  formatSubmissionQuotaText,
+  getSubmissionQuotaPoolLabel,
   getWorkStatusMeta,
   PE_PRI_TYPE_ADDON,
   PE_PRI_TYPE_FALLBACK,
@@ -52,6 +56,7 @@ import {
   type ReleaseLobbySettings,
   type ReleaseModOption,
   type ReleaseResourceDetail,
+  type ReleaseSubmissionQuotaItem,
   type ReleaseSyncItemInfo,
   type ReleaseVideoItem,
   type UploadedNetEaseFile,
@@ -83,6 +88,8 @@ interface EditorModalProps {
   constsLoading: boolean;
   boundBuild?: SelfTestBuildResult | null;
   defaultPriType?: number;
+  quotaList?: ReleaseSubmissionQuotaItem[];
+  onQuotaRefresh?: () => void;
   onClose: () => void;
   onSaved: (message: string) => void;
 }
@@ -216,6 +223,8 @@ export function ReleaseWorkEditorModal({
   constsLoading,
   boundBuild,
   defaultPriType,
+  quotaList = [],
+  onQuotaRefresh,
   onClose,
   onSaved,
 }: EditorModalProps) {
@@ -1165,12 +1174,20 @@ export function ReleaseWorkEditorModal({
           }),
           credentials: "same-origin",
         });
-        const rvPayload = (await rvRes.json()) as { ok?: boolean; error?: string };
+        const rvPayload = (await rvRes.json()) as {
+          ok?: boolean;
+          error?: string;
+          quotaExceeded?: boolean;
+        };
         if (!rvRes.ok || !rvPayload.ok) {
+          if (rvPayload.quotaExceeded) {
+            onQuotaRefresh?.();
+          }
           setReviewConfirmOpen(false);
           onSaved(`资源已保存，但自动提审失败：${rvPayload.error || "请手动点击提交审核"}`);
           return;
         }
+        onQuotaRefresh?.();
         setReviewConfirmOpen(false);
         onSaved(mode === "create" ? "PE 新资源已创建并提交审核" : "PE 资源已更新并提交审核");
         return;
@@ -3305,6 +3322,31 @@ export function ReleaseWorkEditorModal({
             <p className="release-hint-note">
               将先保存本次编辑内容，再携带下方提审说明提交官方审核（仅审核员可见，不会改动更新纪要）。
             </p>
+            {(() => {
+              const matchedQuota = findQuotaForPriType(quotaList, priType);
+              if (!matchedQuota) return null;
+              const poolLabel = getSubmissionQuotaPoolLabel(matchedQuota.pool);
+              const quotaText = formatSubmissionQuotaText(matchedQuota);
+              return (
+                <div
+                  className={`release-review-quota-callout ${matchedQuota.exhausted ? "is-exhausted" : matchedQuota.unlimited ? "is-unlimited" : ""}`}
+                  role="status"
+                >
+                  {matchedQuota.exhausted ? (
+                    <AlertTriangle size={14} aria-hidden="true" />
+                  ) : (
+                    <Gauge size={14} aria-hidden="true" />
+                  )}
+                  <span>
+                    {matchedQuota.exhausted
+                      ? `当前提审配额（${poolLabel}）已达上限（${matchedQuota.used} / ${matchedQuota.limit}），提交审核可能会被官方拦截。`
+                      : matchedQuota.unlimited
+                        ? `当前提审配额（${poolLabel}）：${quotaText}`
+                        : `当前提审配额（${poolLabel}）：${quotaText}（剩余 ${matchedQuota.remaining} 次）`}
+                  </span>
+                </div>
+              );
+            })()}
             <div className="release-field">
               <div className="release-review-note-head">
                 <label htmlFor="editor-apply-review-note">提审说明（给审核员查看，选填）</label>

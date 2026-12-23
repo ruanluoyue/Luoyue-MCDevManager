@@ -11576,3 +11576,296 @@ button.auth-tab-control:disabled {
   color: #ffffff;
 }
 
+/* ============================================================================
+   PE Release Panel -> NetEase Official Submission Quota Bar & Modal Callout
+   ============================================================================ */
+.release-quota-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.12));
+  background: var(--panel, #ffffff);
+}
+
+.release-quota-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--apple-ink, #1d1d1f);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.release-quota-head svg {
+  color: var(--apple-blue, #007aff);
+  flex-shrink: 0;
+}
+
+.release-quota-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.release-quota-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.11));
+  background: rgba(120, 120, 128, 0.055);
+  min-width: 0;
+}
+
+.release-quota-chip.is-unlimited {
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+.release-quota-chip.is-warn {
+  background: rgba(245, 158, 11, 0.09);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.release-quota-chip.is-exhausted {
+  background: rgba(239, 68, 68, 0.09);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.release-quota-chip-top {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.release-quota-chip-top strong {
+  font-weight: 700;
+  color: var(--apple-ink, #1d1d1f);
+}
+
+.release-quota-text {
+  color: var(--apple-ink-secondary, #52525b);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.release-quota-chip.is-unlimited .release-quota-text {
+  color: #15803d;
+}
+
+.release-quota-chip.is-warn .release-quota-text {
+  color: #b45309;
+}
+
+.release-quota-chip.is-exhausted .release-quota-text {
+  color: #b91c1c;
+}
+
+.release-quota-tag {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.11);
+  color: var(--apple-blue, #007aff);
+  font-variant-numeric: tabular-nums;
+}
+
+.release-quota-chip.is-warn .release-quota-tag {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+.release-quota-tag.is-exhausted {
+  background: rgba(239, 68, 68, 0.16);
+  color: #dc2626;
+}
+
+.release-quota-track {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.16);
+  overflow: hidden;
+}
+
+.release-quota-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--apple-blue, #007aff);
+  transition: width 0.2s ease;
+}
+
+.release-quota-chip.is-warn .release-quota-fill {
+  background: #f59e0b;
+}
+
+.release-quota-chip.is-exhausted .release-quota-fill {
+  background: #ef4444;
+}
+
+.release-quota-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.12));
+  background: transparent;
+  color: var(--apple-ink-secondary, #52525b);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.release-quota-refresh:hover:not(:disabled) {
+  background: rgba(120, 120, 128, 0.09);
+  color: var(--apple-ink, #1d1d1f);
+}
+
+.release-quota-refresh:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.release-review-quota-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 122, 255, 0.22);
+  background: rgba(0, 122, 255, 0.07);
+  color: var(--apple-ink, #1d1d1f);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.release-review-quota-callout svg {
+  margin-top: 2px;
+  color: var(--apple-blue, #007aff);
+  flex-shrink: 0;
+}
+
+.release-review-quota-callout.is-unlimited {
+  border-color: rgba(16, 185, 129, 0.25);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.release-review-quota-callout.is-unlimited svg {
+  color: #16a34a;
+}
+
+.release-review-quota-callout.is-exhausted {
+  border-color: rgba(239, 68, 68, 0.34);
+  background: rgba(239, 68, 68, 0.09);
+  color: #b91c1c;
+}
+
+.release-review-quota-callout.is-exhausted svg {
+  color: #dc2626;
+}
+
+:root[data-theme="dark"] .release-quota-bar {
+  background: #1c1c1e;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .release-quota-chip {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .release-quota-chip.is-unlimited {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+:root[data-theme="dark"] .release-quota-chip.is-unlimited .release-quota-text {
+  color: #4ade80;
+}
+
+:root[data-theme="dark"] .release-quota-chip.is-warn {
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+:root[data-theme="dark"] .release-quota-chip.is-warn .release-quota-text,
+:root[data-theme="dark"] .release-quota-chip.is-warn .release-quota-tag {
+  color: #fcd34d;
+}
+
+:root[data-theme="dark"] .release-quota-chip.is-exhausted {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.34);
+}
+
+:root[data-theme="dark"] .release-quota-chip.is-exhausted .release-quota-text,
+:root[data-theme="dark"] .release-quota-tag.is-exhausted {
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .release-quota-tag {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+:root[data-theme="dark"] .release-quota-refresh {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .release-quota-refresh:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+}
+
+:root[data-theme="dark"] .release-review-quota-callout {
+  background: rgba(59, 130, 246, 0.13);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #e4e4e7;
+}
+
+:root[data-theme="dark"] .release-review-quota-callout.is-unlimited {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+:root[data-theme="dark"] .release-review-quota-callout.is-exhausted {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.36);
+  color: #fca5a5;
+}
+
+@media (max-width: 640px) {
+  .release-quota-bar {
+    padding: 9px 11px;
+    gap: 8px;
+  }
+  .release-quota-chip {
+    width: 100%;
+  }
+}
+
+
