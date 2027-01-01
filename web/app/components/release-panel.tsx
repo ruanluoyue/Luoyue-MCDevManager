@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Clock3,
   Coins,
+  Copy,
   Edit3,
   Eye,
   FileUp,
@@ -50,6 +51,7 @@ import {
   getWorkStatusMeta,
   normalizeWorkStatus,
   PE_PRI_TYPE_FALLBACK,
+  PE_PRI_TYPE_LOBBY,
   type NetEasePriceType,
   type ReleaseConstsData,
   type ReleaseFeedbackItem,
@@ -60,6 +62,7 @@ import {
 } from "../../lib/mcdev-release-types";
 import { formatShanghaiDateTime, sanitizeMailHtml } from "../../lib/mcdev-mailbox-types";
 import { formatByteSize } from "../../lib/chunker-types";
+import type { ReleaseCloneJobState } from "../../lib/mcdev-release-clone";
 import { SELF_TEST_KIND_META, type SelfTestBuildResult } from "../../lib/selftest-types";
 
 interface ReleasePanelProps {
@@ -143,6 +146,17 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
     submitting: boolean;
     error: string;
   } | null>(null);
+
+  const [cloneModal, setCloneModal] = useState<{
+    item: ReleaseResourceItem;
+    newItemName: string;
+    cloneLobbyGoods: boolean;
+    randomizeArchiveUuid: boolean;
+    submitting: boolean;
+    job: ReleaseCloneJobState | null;
+    error: string;
+  } | null>(null);
+  const clonePollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [busyItemId, setBusyItemId] = useState("");
   const [toastMsg, setToastMsg] = useState("");
@@ -574,6 +588,138 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
     }
   }
 
+  useEffect(() => {
+    return () => {
+      if (clonePollTimerRef.current) {
+        clearTimeout(clonePollTimerRef.current);
+        clonePollTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  function openCloneModal(item: ReleaseResourceItem) {
+    if (clonePollTimerRef.current) {
+      clearTimeout(clonePollTimerRef.current);
+      clonePollTimerRef.current = null;
+    }
+    setCloneModal({
+      item,
+      newItemName: `${item.itemName}_副本`,
+      cloneLobbyGoods: item.priType === PE_PRI_TYPE_LOBBY,
+      randomizeArchiveUuid: true,
+      submitting: false,
+      job: null,
+      error: "",
+    });
+  }
+
+  function closeCloneModal() {
+    if (cloneModal?.submitting || cloneModal?.job?.status === "running") return;
+    if (clonePollTimerRef.current) {
+      clearTimeout(clonePollTimerRef.current);
+      clonePollTimerRef.current = null;
+    }
+    setCloneModal(null);
+  }
+
+  async function pollCloneJob(jobId: string) {
+    try {
+      const res = await fetch(`/api/mcdev/release/clone?jobId=${encodeURIComponent(jobId)}`, {
+        credentials: "same-origin",
+      });
+      const payload = (await res.json()) as {
+        ok?: boolean;
+        job?: ReleaseCloneJobState;
+        error?: string;
+      };
+      if (!res.ok || !payload.ok || !payload.job) {
+        throw new Error(payload.error || "查询复制进度失败");
+      }
+      const nextJob = payload.job;
+      setCloneModal((prev) =>
+        prev
+          ? {
+              ...prev,
+              submitting: nextJob.status === "running",
+              job: nextJob,
+              error: nextJob.status === "error" ? nextJob.error || "复制作品失败" : "",
+            }
+          : null,
+      );
+      if (nextJob.status === "running") {
+        clonePollTimerRef.current = setTimeout(() => {
+          void pollCloneJob(jobId);
+        }, 1200);
+      } else if (nextJob.status === "done") {
+        showToast(`已复制作品「${nextJob.newItemName}」（草稿 ID ${nextJob.newItemId}）`);
+        void loadList(true);
+      }
+    } catch (error) {
+      setCloneModal((prev) =>
+        prev
+          ? {
+              ...prev,
+              submitting: false,
+              error: error instanceof Error ? error.message : "查询复制进度失败",
+            }
+          : null,
+      );
+    }
+  }
+
+  async function submitCloneWork() {
+    if (!cloneModal || cloneModal.submitting || cloneModal.job?.status === "running") return;
+    const trimmedName = cloneModal.newItemName.trim();
+    if (!trimmedName) {
+      setCloneModal((prev) => (prev ? { ...prev, error: "请输入新作品的资源名称" } : null));
+      return;
+    }
+    if (trimmedName.length > 64) {
+      setCloneModal((prev) => (prev ? { ...prev, error: "新资源名称不能超过 64 个字符" } : null));
+      return;
+    }
+
+    setCloneModal((prev) => (prev ? { ...prev, submitting: true, error: "", job: null } : null));
+    try {
+      const res = await fetch("/api/mcdev/release/clone", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          sourceItemId: cloneModal.item.itemId,
+          sourceItemName: cloneModal.item.itemName,
+          newItemName: trimmedName,
+          cloneLobbyGoods:
+            cloneModal.item.priType === PE_PRI_TYPE_LOBBY && cloneModal.cloneLobbyGoods,
+          randomizeArchiveUuid: cloneModal.randomizeArchiveUuid,
+        }),
+        credentials: "same-origin",
+      });
+      const payload = (await res.json()) as {
+        ok?: boolean;
+        job?: ReleaseCloneJobState;
+        error?: string;
+      };
+      if (!res.ok || !payload.ok || !payload.job) {
+        throw new Error(payload.error || "启动复制任务失败");
+      }
+      const startedJob = payload.job;
+      setCloneModal((prev) => (prev ? { ...prev, job: startedJob } : null));
+      clonePollTimerRef.current = setTimeout(() => {
+        void pollCloneJob(startedJob.id);
+      }, 900);
+    } catch (error) {
+      setCloneModal((prev) =>
+        prev
+          ? {
+              ...prev,
+              submitting: false,
+              error: error instanceof Error ? error.message : "启动复制任务失败",
+            }
+          : null,
+      );
+    }
+  }
+
   function renderItemCard(item: ReleaseResourceItem) {
     const meta = getWorkStatusMeta(item.status, item.rawStatus);
     const actions = getAvailableWorkActions(item.status);
@@ -734,6 +880,21 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
               编辑 / 换包
             </button>
           ) : null}
+
+          <button
+            type="button"
+            className="panel-tool release-act-btn"
+            disabled={isBusy}
+            title={
+              item.priType === PE_PRI_TYPE_LOBBY
+                ? "复制为新作品草稿（支持同步复制全部联大商品）"
+                : "复制为新作品草稿"
+            }
+            onClick={() => openCloneModal(item)}
+          >
+            <Copy size={13} />
+            复制作品
+          </button>
 
           {actions.includes("apply_self_test") ? (
             <button
@@ -1576,6 +1737,201 @@ export function ReleasePanel({ active, authorName, handoff, onClearHandoff }: Re
                   )}
                   确认定时上架
                 </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Clone Work Modal (1:1 Work + Lobby Goods Cloner) */}
+      {cloneModal ? (
+        <div
+          className="mailbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeCloneModal();
+          }}
+        >
+          <div className="release-dialog is-clone">
+            <header className="release-dialog-head">
+              <h3>复制作品</h3>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="关闭复制弹窗"
+                disabled={cloneModal.submitting || cloneModal.job?.status === "running"}
+                onClick={() => closeCloneModal()}
+              >
+                <X size={16} />
+              </button>
+            </header>
+            <div className="release-dialog-body">
+              <div className="release-clone-source-card">
+                <span className="release-clone-source-label">源作品</span>
+                <strong data-no-i18n="true">{cloneModal.item.itemName}</strong>
+                <small>
+                  ID {cloneModal.item.itemId} · {getPriTypeLabel(cloneModal.item.priType, consts)}
+                </small>
+              </div>
+
+              {!cloneModal.job ? (
+                <>
+                  <label className="release-field">
+                    <span>新资源名称</span>
+                    <input
+                      type="text"
+                      maxLength={64}
+                      value={cloneModal.newItemName}
+                      disabled={cloneModal.submitting}
+                      onChange={(e) =>
+                        setCloneModal((p) =>
+                          p ? { ...p, newItemName: e.target.value, error: "" } : null,
+                        )
+                      }
+                      placeholder="输入复制后的新作品名称…"
+                    />
+                  </label>
+
+                  <label className="release-clone-checkbox">
+                    <input
+                      type="checkbox"
+                      checked={cloneModal.randomizeArchiveUuid}
+                      disabled={cloneModal.submitting}
+                      onChange={(e) =>
+                        setCloneModal((p) =>
+                          p ? { ...p, randomizeArchiveUuid: e.target.checked } : null,
+                        )
+                      }
+                    />
+                    <span>随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）</span>
+                  </label>
+
+                  {cloneModal.item.priType === PE_PRI_TYPE_LOBBY ? (
+                    <label className="release-clone-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={cloneModal.cloneLobbyGoods}
+                        disabled={cloneModal.submitting}
+                        onChange={(e) =>
+                          setCloneModal((p) =>
+                            p ? { ...p, cloneLobbyGoods: e.target.checked } : null,
+                          )
+                        }
+                      />
+                      <span>同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）</span>
+                    </label>
+                  ) : null}
+
+                  <p className="release-clone-hint">
+                    将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。
+                  </p>
+                </>
+              ) : (
+                <div className="release-clone-progress-box">
+                  <div className="release-clone-progress-head">
+                    <strong data-no-i18n="true">{cloneModal.job.newItemName}</strong>
+                    <span>{cloneModal.job.progressPct}%</span>
+                  </div>
+                  <div className="release-clone-progress-track" aria-hidden="true">
+                    <div
+                      className={`release-clone-progress-fill ${
+                        cloneModal.job.status === "done"
+                          ? "is-done"
+                          : cloneModal.job.status === "error"
+                            ? "is-error"
+                            : ""
+                      }`}
+                      style={{ width: `${Math.max(2, cloneModal.job.progressPct)}%` }}
+                    />
+                  </div>
+                  <p className="release-clone-stage-text">
+                    {cloneModal.job.status === "running" ? (
+                      <Loader2 size={14} className="is-spinning" aria-hidden="true" />
+                    ) : cloneModal.job.status === "done" ? (
+                      <CheckCircle2 size={14} aria-hidden="true" />
+                    ) : (
+                      <AlertTriangle size={14} aria-hidden="true" />
+                    )}
+                    <span>{cloneModal.job.detail}</span>
+                  </p>
+                  <div className="release-clone-stats">
+                    {cloneModal.job.newItemId ? (
+                      <span>新作品 ID {cloneModal.job.newItemId}</span>
+                    ) : null}
+                    {cloneModal.job.packageCopied ? <span>资源包已转存</span> : null}
+                    {cloneModal.job.newProjectId ? (
+                      <span data-no-i18n="true">UUID {cloneModal.job.newProjectId}</span>
+                    ) : null}
+                    {cloneModal.job.channelsCopied > 0 ? (
+                      <span>展示图 {cloneModal.job.channelsCopied} 张</span>
+                    ) : null}
+                    {cloneModal.job.videosCopied > 0 ? (
+                      <span>视频 {cloneModal.job.videosCopied} 个</span>
+                    ) : null}
+                    {cloneModal.job.totalGroupsCount > 0 ? (
+                      <span>
+                        商品分类 {cloneModal.job.clonedGroupsCount}/{cloneModal.job.totalGroupsCount}
+                      </span>
+                    ) : null}
+                    {cloneModal.job.totalGoodsCount > 0 ? (
+                      <span>
+                        联大商品 {cloneModal.job.clonedGoodsCount}/{cloneModal.job.totalGoodsCount}
+                      </span>
+                    ) : null}
+                  </div>
+                  {cloneModal.job.failedGoods.length > 0 ? (
+                    <div className="release-clone-failed-list">
+                      <strong>以下 {cloneModal.job.failedGoods.length} 件商品复制失败：</strong>
+                      <ul>
+                        {cloneModal.job.failedGoods.map((fg) => (
+                          <li key={fg.sourceGoodsId || fg.name}>
+                            <span data-no-i18n="true">{fg.name}</span>：{fg.error}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              )}
+
+              {cloneModal.error ? <p className="release-form-error">{cloneModal.error}</p> : null}
+
+              <div className="release-dialog-foot">
+                {cloneModal.job?.status === "done" ? (
+                  <button
+                    type="button"
+                    className="panel-tool primary-tool"
+                    onClick={() => closeCloneModal()}
+                  >
+                    <CheckCircle2 size={14} />
+                    完成
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="panel-tool"
+                      disabled={cloneModal.submitting || cloneModal.job?.status === "running"}
+                      onClick={() => closeCloneModal()}
+                    >
+                      取消
+                    </button>
+                    <button
+                      type="button"
+                      className="panel-tool primary-tool"
+                      disabled={cloneModal.submitting || cloneModal.job?.status === "running"}
+                      onClick={() => void submitCloneWork()}
+                    >
+                      {cloneModal.submitting || cloneModal.job?.status === "running" ? (
+                        <Loader2 size={14} className="is-spinning" />
+                      ) : (
+                        <Copy size={14} />
+                      )}
+                      {cloneModal.job?.status === "error" ? "重新复制" : "开始复制"}
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>

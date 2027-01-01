@@ -11868,4 +11868,190 @@ button.auth-tab-control:disabled {
   }
 }
 
+/* Clone Work Modal */
+.release-dialog.is-clone {
+  width: min(540px, 100%);
+}
+
+.release-clone-source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--apple-canvas, #f5f5f7);
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.12));
+  margin-bottom: 12px;
+}
+
+.release-clone-source-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--apple-ink-muted, #8e8e93);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.release-clone-source-card strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--apple-ink, #1d1d1f);
+}
+
+.release-clone-source-card small {
+  font-size: 12px;
+  color: var(--apple-ink-secondary, #6e6e73);
+}
+
+.release-clone-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(0, 122, 255, 0.06);
+  border: 1px solid rgba(0, 122, 255, 0.18);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--apple-ink, #1d1d1f);
+  cursor: pointer;
+}
+
+.release-clone-checkbox input {
+  margin-top: 2px;
+  accent-color: var(--apple-blue, #007aff);
+}
+
+.release-clone-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--apple-ink-secondary, #6e6e73);
+}
+
+.release-clone-progress-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 11px;
+  background: var(--apple-canvas, #f5f5f7);
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.12));
+}
+
+.release-clone-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.release-clone-progress-head strong {
+  font-weight: 700;
+  color: var(--apple-ink, #1d1d1f);
+}
+
+.release-clone-progress-head span {
+  font-weight: 700;
+  color: var(--apple-blue, #007aff);
+  font-variant-numeric: tabular-nums;
+}
+
+.release-clone-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.18);
+  overflow: hidden;
+}
+
+.release-clone-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--apple-blue, #007aff);
+  transition: width 0.25s ease;
+}
+
+.release-clone-progress-fill.is-done {
+  background: #16a34a;
+}
+
+.release-clone-progress-fill.is-error {
+  background: #dc2626;
+}
+
+.release-clone-stage-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--apple-ink, #1d1d1f);
+}
+
+.release-clone-stage-text svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--apple-blue, #007aff);
+}
+
+.release-clone-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.release-clone-stats span {
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--apple-surface, #ffffff);
+  border: 1px solid var(--apple-separator, rgba(60, 60, 67, 0.12));
+  color: var(--apple-ink-secondary, #52525b);
+  font-variant-numeric: tabular-nums;
+}
+
+.release-clone-failed-list {
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.24);
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.release-clone-failed-list ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+}
+
+:root[data-theme="dark"] .release-clone-source-card,
+:root[data-theme="dark"] .release-clone-progress-box {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .release-clone-checkbox {
+  background: rgba(59, 130, 246, 0.13);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #f4f4f5;
+}
+
+:root[data-theme="dark"] .release-clone-stats span {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+}
+
+:root[data-theme="dark"] .release-clone-failed-list {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(248, 113, 113, 0.34);
+  color: #fca5a5;
+}
+
+
 

@@ -30,6 +30,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "重新整理配額",
       "刷新提审配额": "重新整理提審配額",
       "获取提审次数配额失败": "無法取得提審次數配額",
+      "复制作品": "複製作品",
+      "源作品": "來源作品",
+      "新资源名称": "新資源名稱",
+      "输入复制后的新作品名称…": "輸入複製後的新作品名稱…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "同步複製全部連線大廳商品分類與商品（均儲存為草稿，不自動提審）",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "將自動轉存原作品的資源包、展示圖、宣傳影片及全部設定，建立為「待提交審核」草稿，不會消耗提審配額。",
+      "开始复制": "開始複製",
+      "重新复制": "重新複製",
+      "完成": "完成",
+      "关闭复制弹窗": "關閉複製視窗",
+      "资源包已转存": "資源包已轉存",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "隨機化存檔工程 UUID（同步更新頂層目錄、studio.json 與 work.mcscfg）",
+      "退款中": "退款中",
+      "已退款": "已退款",
     },
     templates: [
       ["当前语言：{0}", "目前語言：{0}"],
@@ -39,6 +56,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "{0} 天前"],
       ["已用 {0} / 上限 {1}", "已用 {0} / 上限 {1}"],
       ["剩余 {0} 次", "剩餘 {0} 次"],
+      ["退款中 {0}", "退款中 {0}"],
+      ["已退款 {0}", "已退款 {0}"],
       ["当前提审配额（{0}）：{1}", "目前提審配額（{0}）：{1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "目前提審配額（{0}）：{1}（剩餘 {2} 次）"],
       [
@@ -71,6 +90,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "重新整理配額",
       "刷新提审配额": "重新整理提審配額",
       "获取提审次数配额失败": "讀取提審次數配額失敗",
+      "复制作品": "複製作品",
+      "源作品": "原作品",
+      "新资源名称": "新資源名稱",
+      "输入复制后的新作品名称…": "輸入複製後的新作品名稱…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "同步複製全部大廳商品分類及商品（一律儲存為草稿，不會自動提審）",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "會自動轉存原作品的資源包、展示圖、宣傳影片及全部設定，建立為「待提交審核」草稿，不會消耗提審配額。",
+      "开始复制": "開始複製",
+      "重新复制": "重新複製",
+      "完成": "完成",
+      "关闭复制弹窗": "關閉複製視窗",
+      "资源包已转存": "資源包已轉存",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "隨機化存檔工程 UUID（同步更新頂層目錄、studio.json 及 work.mcscfg）",
+      "退款中": "退款中",
+      "已退款": "已退款",
     },
     templates: [
       ["当前语言：{0}", "目前語言：{0}"],
@@ -80,6 +116,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "{0} 日前"],
       ["已用 {0} / 上限 {1}", "已用 {0} / 上限 {1}"],
       ["剩余 {0} 次", "剩餘 {0} 次"],
+      ["退款中 {0}", "退款中 {0}"],
+      ["已退款 {0}", "已退款 {0}"],
       ["当前提审配额（{0}）：{1}", "目前提審配額（{0}）：{1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "目前提審配額（{0}）：{1}（剩餘 {2} 次）"],
       [
@@ -113,6 +151,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "Refresh Quota",
       "刷新提审配额": "Refresh submission quota",
       "获取提审次数配额失败": "Failed to fetch submission quota",
+      "复制作品": "Duplicate Work",
+      "源作品": "Source Work",
+      "新资源名称": "New Resource Name",
+      "输入复制后的新作品名称…": "Enter name for the duplicated work…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "Also duplicate all Lobby Store categories and goods (saved as drafts, not submitted)",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "Automatically copies the package, showcase images, promo video, and all settings into a new Draft work without using review quota.",
+      "开始复制": "Start Duplicating",
+      "重新复制": "Retry Duplicate",
+      "完成": "Done",
+      "关闭复制弹窗": "Close duplicate dialog",
+      "资源包已转存": "Package copied",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "Randomize world project UUID (updates top folder, studio.json & work.mcscfg)",
+      "退款中": "Refunding",
+      "已退款": "Refunded",
     },
     templates: [
       ["当前语言：{0}", "Current: {0}"],
@@ -122,6 +177,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "{0}d ago"],
       ["已用 {0} / 上限 {1}", "Used {0} / Limit {1}"],
       ["剩余 {0} 次", "{0} left"],
+      ["退款中 {0}", "Refunding {0}"],
+      ["已退款 {0}", "Refunded {0}"],
       ["当前提审配额（{0}）：{1}", "Submission quota ({0}): {1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "Submission quota ({0}): {1} ({2} left)"],
       [
@@ -155,6 +212,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "枠を更新",
       "刷新提审配额": "審査提出枠を更新",
       "获取提审次数配额失败": "審査提出枠の取得に失敗しました",
+      "复制作品": "作品を複製",
+      "源作品": "複製元の作品",
+      "新资源名称": "新しいリソース名",
+      "输入复制后的新作品名称…": "複製後の作品名を入力…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "すべてのロビー商品カテゴリと商品も複製（下書き保存・自動提出なし）",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "元のパッケージ・紹介画像・プロモ動画・全設定を自動コピーし、提出枠を消費せず「審査待ち」下書きを作成します。",
+      "开始复制": "複製を開始",
+      "重新复制": "再試行",
+      "完成": "完了",
+      "关闭复制弹窗": "複製ダイアログを閉じる",
+      "资源包已转存": "パッケージ複製済み",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "ワールドのプロジェクト UUID をランダム化（ルートフォルダ・studio.json・work.mcscfg を更新）",
+      "退款中": "返金処理中",
+      "已退款": "返金済み",
     },
     templates: [
       ["当前语言：{0}", "現在の言語：{0}"],
@@ -164,6 +238,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "{0}日前"],
       ["已用 {0} / 上限 {1}", "使用済み {0} / 上限 {1}"],
       ["剩余 {0} 次", "残り {0} 回"],
+      ["退款中 {0}", "返金処理中 {0}"],
+      ["已退款 {0}", "返金済み {0}"],
       ["当前提审配额（{0}）：{1}", "現在の提出枠（{0}）：{1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "現在の提出枠（{0}）：{1}（残り {2} 回）"],
       [
@@ -197,6 +273,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "한도 새로고침",
       "刷新提审配额": "심사 제출 한도 새로고침",
       "获取提审次数配额失败": "심사 제출 한도를 불러오지 못했습니다",
+      "复制作品": "작품 복제",
+      "源作品": "원본 작품",
+      "新资源名称": "새 리소스 이름",
+      "输入复制后的新作品名称…": "복제된 작품 이름을 입력하세요…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "모든 로비 상품 분류 및 상품도 함께 복제(초안 저장, 자동 심사 제출 안 함)",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "원본 패키지, 소개 이미지, 홍보 영상 및 모든 설정을 자동 복제해 심사 한도를 소모하지 않고 초안으로 생성합니다.",
+      "开始复制": "복제 시작",
+      "重新复制": "다시 복제",
+      "完成": "완료",
+      "关闭复制弹窗": "복제 창 닫기",
+      "资源包已转存": "패키지 복제됨",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "월드 프로젝트 UUID 무작위화(최상위 폴더, studio.json, work.mcscfg 동기화)",
+      "退款中": "환불 진행 중",
+      "已退款": "환불 완료",
     },
     templates: [
       ["当前语言：{0}", "현재 언어: {0}"],
@@ -206,6 +299,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "{0}일 전"],
       ["已用 {0} / 上限 {1}", "사용 {0} / 한도 {1}"],
       ["剩余 {0} 次", "{0}회 남음"],
+      ["退款中 {0}", "환불 중 {0}"],
+      ["已退款 {0}", "환불됨 {0}"],
       ["当前提审配额（{0}）：{1}", "현재 심사 한도({0}): {1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "현재 심사 한도({0}): {1} ({2}회 남음)"],
       [
@@ -239,6 +334,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "Aktualisieren",
       "刷新提审配额": "Prüfungskontingent aktualisieren",
       "获取提审次数配额失败": "Prüfungskontingent konnte nicht geladen werden",
+      "复制作品": "Werk duplizieren",
+      "源作品": "Quellwerk",
+      "新资源名称": "Neuer Ressourcenname",
+      "输入复制后的新作品名称…": "Namen für das duplizierte Werk eingeben…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "Alle Lobby-Store-Kategorien und Artikel mitduplizieren (als Entwurf, keine automatische Einreichung)",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "Kopiert Paket, Vorschaubilder, Promo-Video und alle Einstellungen als neuen Entwurf ohne Prüfungskontingent zu verbrauchen.",
+      "开始复制": "Duplizieren starten",
+      "重新复制": "Erneut versuchen",
+      "完成": "Fertig",
+      "关闭复制弹窗": "Duplizieren-Dialog schließen",
+      "资源包已转存": "Paket kopiert",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "Welt-Projekt-UUID zufällig neu erzeugen (Hauptordner, studio.json & work.mcscfg)",
+      "退款中": "Erstattung läuft",
+      "已退款": "Erstattet",
     },
     templates: [
       ["当前语言：{0}", "Aktiv: {0}"],
@@ -248,6 +360,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "vor {0} Tagen"],
       ["已用 {0} / 上限 {1}", "Genutzt {0} / Limit {1}"],
       ["剩余 {0} 次", "{0} übrig"],
+      ["退款中 {0}", "Erstattung {0}"],
+      ["已退款 {0}", "Erstattet {0}"],
       ["当前提审配额（{0}）：{1}", "Prüfungskontingent ({0}): {1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "Prüfungskontingent ({0}): {1} ({2} übrig)"],
       [
@@ -281,6 +395,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "Actualizar cupo",
       "刷新提审配额": "Actualizar cupo de revisión",
       "获取提审次数配额失败": "No se pudo obtener el cupo de revisión",
+      "复制作品": "Duplicar obra",
+      "源作品": "Obra de origen",
+      "新资源名称": "Nuevo nombre del recurso",
+      "输入复制后的新作品名称…": "Introduce el nombre de la nueva obra…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "Duplicar también todas las categorías y artículos de la Tienda de Lobby (como borrador, sin enviar a revisión)",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "Copia automáticamente el paquete, imágenes, vídeo promocional y ajustes en un nuevo borrador sin consumir cupo de revisión.",
+      "开始复制": "Iniciar duplicación",
+      "重新复制": "Reintentar",
+      "完成": "Listo",
+      "关闭复制弹窗": "Cerrar diálogo de duplicación",
+      "资源包已转存": "Paquete copiado",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "Aleatorizar UUID del proyecto de mundo (actualiza carpeta raíz, studio.json y work.mcscfg)",
+      "退款中": "En reembolso",
+      "已退款": "Reembolsado",
     },
     templates: [
       ["当前语言：{0}", "Actual: {0}"],
@@ -290,6 +421,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "hace {0} d"],
       ["已用 {0} / 上限 {1}", "Usados {0} / Límite {1}"],
       ["剩余 {0} 次", "{0} restantes"],
+      ["退款中 {0}", "En reembolso {0}"],
+      ["已退款 {0}", "Reembolsado {0}"],
       ["当前提审配额（{0}）：{1}", "Cupo de revisión ({0}): {1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "Cupo de revisión ({0}): {1} ({2} restantes)"],
       [
@@ -323,6 +456,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "Actualiser",
       "刷新提审配额": "Actualiser le quota de soumission",
       "获取提审次数配额失败": "Impossible de récupérer le quota de soumission",
+      "复制作品": "Dupliquer l’œuvre",
+      "源作品": "Œuvre source",
+      "新资源名称": "Nouveau nom de la ressource",
+      "输入复制后的新作品名称…": "Saisissez le nom de la nouvelle œuvre…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "Dupliquer aussi toutes les catégories et articles de la boutique Lobby (en brouillon, sans soumission)",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "Copie automatiquement le pack, les images, la vidéo promo et les paramètres dans un nouveau brouillon sans utiliser le quota.",
+      "开始复制": "Lancer la duplication",
+      "重新复制": "Réessayer",
+      "完成": "Terminé",
+      "关闭复制弹窗": "Fermer la fenêtre de duplication",
+      "资源包已转存": "Pack copié",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "Générer un nouvel UUID de projet de monde (dossier racine, studio.json et work.mcscfg)",
+      "退款中": "Remboursement en cours",
+      "已退款": "Remboursé",
     },
     templates: [
       ["当前语言：{0}", "Actuelle : {0}"],
@@ -332,6 +482,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "il y a {0} j"],
       ["已用 {0} / 上限 {1}", "Utilisé {0} / Limite {1}"],
       ["剩余 {0} 次", "{0} restants"],
+      ["退款中 {0}", "En cours {0}"],
+      ["已退款 {0}", "Remboursé {0}"],
       ["当前提审配额（{0}）：{1}", "Quota de soumission ({0}) : {1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "Quota de soumission ({0}) : {1} ({2} restants)"],
       [
@@ -365,6 +517,23 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       "刷新配额": "Обновить",
       "刷新提审配额": "Обновить лимит подач",
       "获取提审次数配额失败": "Не удалось получить лимит подач на проверку",
+      "复制作品": "Дублировать работу",
+      "源作品": "Исходная работа",
+      "新资源名称": "Новое название ресурса",
+      "输入复制后的新作品名称…": "Введите название новой работы…",
+      "同步复制全部联大商品分类与商品（均保存为草稿，不自动提审）":
+        "Также скопировать все категории и товары Лобби (в черновик, без отправки на проверку)",
+      "将自动转存原作品的资源包、展示图、宣传视频及全部配置，创建为「待提交审核」草稿，不会消耗提审配额。":
+        "Автоматически копирует пакет, изображения, промо-видео и настройки в новый черновик без расхода лимита подач.",
+      "开始复制": "Начать копирование",
+      "重新复制": "Повторить",
+      "完成": "Готово",
+      "关闭复制弹窗": "Закрыть окно копирования",
+      "资源包已转存": "Пакет скопирован",
+      "随机化存档工程 UUID（同步更新顶层目录、studio.json 与 work.mcscfg）":
+        "Случайный UUID проекта мира (обновляет корневую папку, studio.json и work.mcscfg)",
+      "退款中": "Возврат в обработке",
+      "已退款": "Возвращено",
     },
     templates: [
       ["当前语言：{0}", "Текущий: {0}"],
@@ -374,6 +543,8 @@ export const SWITCHER_UI_OVERLAY: Record<NonDefaultLocaleId, LocaleDictionary> =
       ["{0} 天前", "{0} дн. назад"],
       ["已用 {0} / 上限 {1}", "Использовано {0} / Лимит {1}"],
       ["剩余 {0} 次", "Осталось: {0}"],
+      ["退款中 {0}", "Возврат {0}"],
+      ["已退款 {0}", "Возвращено {0}"],
       ["当前提审配额（{0}）：{1}", "Лимит подач ({0}): {1}"],
       ["当前提审配额（{0}）：{1}（剩余 {2} 次）", "Лимит подач ({0}): {1} (осталось: {2})"],
       [

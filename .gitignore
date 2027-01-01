@@ -12,7 +12,7 @@ desktop/out/
 desktop/tools/node_modules/
 android/build/
 android/assets/www/
-release/
+/release/
 
 # Secrets, signing keys & environment files
 .env

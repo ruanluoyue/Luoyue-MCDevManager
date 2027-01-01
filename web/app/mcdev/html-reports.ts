@@ -352,6 +352,7 @@ const SHARED_EDITORIAL_PRINT_CSS = `
   }
   .pill.is-green { background: #ecfdf5; color: #047857; }
   .pill.is-gold { background: #fffbeb; color: #b45309; }
+  .pill.is-red { background: #fef2f2; color: #dc2626; }
   .module-main h3, .resource-main h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; color: #0f172a; }
   .module-main p, .resource-main p { margin: 4px 0 0; color: #64748b; font-size: 11.5px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   .module-main header strong, .resource-main header strong {
@@ -587,15 +588,21 @@ export const buildRealtimeIncomeReportHtml = ({
       const isLobby = item.source === "lobby";
       const orderItems = item.orderItems ?? [];
       const orderRows = orderItems
-        .map(
-          (order) => `<tr>
-            <td>${escapeHtml(order.productName || item.itemName)}</td>
+        .map((order) => {
+          const refundSuffix =
+            !isLobby && order.refundStatus
+              ? ` <span class="pill ${order.refundStatus === "refunded" ? "is-red" : "is-gold"}">${escapeHtml(
+                  order.refundStatus === "refunded" ? "已退款" : "退款中",
+                )}</span>`
+              : "";
+          return `<tr>
+            <td>${escapeHtml(order.productName || item.itemName)}${refundSuffix}</td>
             <td class="mono">${escapeHtml(order.playerId || "--")}</td>
             <td class="num">${escapeHtml(formatNumber(order.diamonds))}</td>
             <td class="num">${escapeHtml(formatMoney(order.income))}</td>
             <td class="mono">${escapeHtml(order.time || "--")}</td>
-          </tr>`,
-        )
+          </tr>`;
+        })
         .join("");
       const orderBlock = orderRows
         ? `<table class="order-table">

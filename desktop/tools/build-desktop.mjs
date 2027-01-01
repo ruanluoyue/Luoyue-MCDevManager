@@ -11,7 +11,7 @@ const DESKTOP_ROOT = path.resolve(__dirname, "..");
 const WEB_PROJECT = process.env.LUOYUE_WEB_DIR || path.resolve(DESKTOP_ROOT, "../web");
 const RELEASE_DIR = process.env.LUOYUE_RELEASE_DIR || path.resolve(DESKTOP_ROOT, "../release");
 const ELECTRON_VER = "35.7.5";
-const APP_VERSION = "2.4.0";
+const APP_VERSION = "2.5.0";
 const APP_DISPLAY_NAME = "Luoyue MCDevManager";
 const SEVEN_ZIP = path.join(WEB_PROJECT, ".runtime", "7zip", "7zz");
 

@@ -1470,6 +1470,16 @@ export function Dashboard({
                                   {isLobbyItem ? "联大" : "常规"}
                                 </em>
                               ) : null}
+                              {!isLobbyItem && (item.refundingOrders ?? 0) > 0 ? (
+                                <em className="order-refund-pill is-refunding">
+                                  {`退款中 ${formatNumber(item.refundingOrders ?? 0)}`}
+                                </em>
+                              ) : null}
+                              {!isLobbyItem && (item.refundedOrders ?? 0) > 0 ? (
+                                <em className="order-refund-pill is-refunded">
+                                  {`已退款 ${formatNumber(item.refundedOrders ?? 0)}`}
+                                </em>
+                              ) : null}
                             </div>
                             <span>
                               {includeLobby
@@ -1538,20 +1548,38 @@ export function Dashboard({
                             <small>共 {formatNumber(selectedRealtimeOrders.length)} 笔</small>
                           </div>
                           <div className="order-list">
-                            {selectedRealtimeOrders.map((order, index) => (
-                              <div className="order-row" key={order.orderId || `${selectedRealtimeItem.itemId}-${index}`}>
-                                <div className="order-row-main">
-                                  <strong data-no-i18n="true">{order.productName || selectedRealtimeItem.itemName}</strong>
-                                  <span>
-                                    玩家ID {order.playerId || "--"} · 购买时间 {order.time}
-                                  </span>
+                            {selectedRealtimeOrders.map((order, index) => {
+                              const refundBadge =
+                                selectedRealtimeItem.source !== "lobby" && order.refundStatus
+                                  ? order.refundStatus === "refunding"
+                                    ? { cls: "is-refunding", label: "退款中" }
+                                    : { cls: "is-refunded", label: "已退款" }
+                                  : null;
+                              return (
+                                <div
+                                  className={`order-row${refundBadge ? ` ${refundBadge.cls}` : ""}`}
+                                  key={order.orderId || `${selectedRealtimeItem.itemId}-${index}`}
+                                >
+                                  <div className="order-row-main">
+                                    <div className="order-row-title-line">
+                                      <strong data-no-i18n="true">{order.productName || selectedRealtimeItem.itemName}</strong>
+                                      {refundBadge ? (
+                                        <em className={`order-refund-pill ${refundBadge.cls}`}>
+                                          {refundBadge.label}
+                                        </em>
+                                      ) : null}
+                                    </div>
+                                    <span>
+                                      玩家ID {order.playerId || "--"} · 购买时间 {order.time}
+                                    </span>
+                                  </div>
+                                  <div className="order-row-amount">
+                                    <b>{formatMoney(order.income)}</b>
+                                    <small>{formatNumber(order.diamonds)} 钻石</small>
+                                  </div>
                                 </div>
-                                <div className="order-row-amount">
-                                  <b>{formatMoney(order.income)}</b>
-                                  <small>{formatNumber(order.diamonds)} 钻石</small>
-                                </div>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         </>
                       ) : (

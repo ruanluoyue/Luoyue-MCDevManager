@@ -25,15 +25,15 @@
 
 ## 快速下载与安装
 
-前往本仓库右侧 **[Releases 最新版页面](../../releases/latest)** 下载对应平台安装包，也可在 **[全部历史版本](../../releases)** 中随时回看与下载往期版本（如 `v2.3.0`、`v2.2.0`、`v1.0.5`、`v1.0.4`）：
+前往本仓库右侧 **[Releases 最新版页面](../../releases/latest)** 下载对应平台安装包，也可在 **[全部历史版本](../../releases)** 中随时回看与下载往期版本（如 `v2.4.0`、`v2.3.0`、`v2.2.0`、`v1.0.5`、`v1.0.4`）：
 
 | 平台版本 | 文件名 | 大小 | 适用设备与特性 |
 | :--- | :--- | :---: | :--- |
-| **macOS 桌面 App** | `Luoyue-MCDevManager-macOS-arm64-v2.4.0.dmg` | ~166 MB | Apple Silicon（M 系列芯片）Mac；新增提审次数限制展示与预警、10 国多语言、流金弯月图标、多账号快速切换 |
-| **Windows x64 App** | `Luoyue-MCDevManager-Windows-x64-v2.4.0.zip` | ~180 MB | 标准 Intel / AMD 64 位 Windows 10/11；免安装，解压后双击 `Luoyue MCDevManager.exe` 即用，内置提审配额与 10 国语言 |
-| **Windows ARM64 App** | `Luoyue-MCDevManager-Windows-arm64-v2.4.0.zip` | ~180 MB | **Apple Silicon Mac 上的 Parallels / VMware Windows 11 ARM 虚拟机**及骁龙 ARM 笔记本（原生零转译） |
-| **Android 手机/平板 APK** | `Luoyue-MCDevManager-Android-v2.4.0.apk` | ~4.0 MB | Android ARM64 手机与平板；新增提审次数限制、10 国多语言原生持久化、全新自适应图标、多账号快速切换与按需 Chunker |
-| **Web 本地开源版** | `Luoyue-MCDevManager-Web-v2.4.0.zip` | ~168 MB | macOS / Windows / Linux 通用；内置便携 Node.js，双击脚本即可在 `http://localhost:3000` 运行 |
+| **macOS 桌面 App** | `Luoyue-MCDevManager-macOS-arm64-v2.5.0.dmg` | ~165 MB | Apple Silicon（M 系列芯片）Mac；新增常规组件订单「退款中 / 已退款」状态标记、作品一键复制、提审配额预警、10 国多语言与多账号快速切换 |
+| **Windows x64 App** | `Luoyue-MCDevManager-Windows-x64-v2.5.0.zip` | ~180 MB | 标准 Intel / AMD 64 位 Windows 10/11；免安装，解压后双击 `Luoyue MCDevManager.exe` 即用，内置常规组件退款状态、提审配额与 10 国语言 |
+| **Windows ARM64 App** | `Luoyue-MCDevManager-Windows-arm64-v2.5.0.zip` | ~181 MB | **Apple Silicon Mac 上的 Parallels / VMware Windows 11 ARM 虚拟机**及骁龙 ARM 笔记本（原生零转译） |
+| **Android 手机/平板 APK** | `Luoyue-MCDevManager-Android-v2.5.0.apk` | ~4.0 MB | Android ARM64 手机与平板；新增常规组件订单「退款中 / 已退款」状态标记、提审次数限制、10 国多语言原生持久化、多账号快速切换与按需 Chunker |
+| **Web 本地开源版** | `Luoyue-MCDevManager-Web-v2.5.0.zip` | ~168 MB | macOS / Windows / Linux 通用；内置便携 Node.js，双击脚本即可在 `http://localhost:3000` 运行 |
 
 ### 安装注意事项
 
@@ -79,7 +79,7 @@
 ![实时收益与单作品订单流水](./docs/images/03-realtime.png)
 
 - **按日回溯与全量聚合**：默认查看当日实时收益，也可任选历史日期回看；开启「统计包含联大商品」后完整合并常规模组与全部联机大厅作品内购流水（含多地图联大作品全量补齐防漏单）。
-- **单作品逐笔订单**：左侧按收益降序展示出单作品（区分「常规 / 联大」标签），点击任意作品右侧即展示**逐笔玩家订单（玩家 ID、商品、钻石、分成、精确下单时间）**。
+- **单作品逐笔订单与常规组件退款标记（v2.5.0 新增）**：左侧按收益降序展示出单作品（区分「常规 / 联大」标签），点击任意作品右侧即展示**逐笔玩家订单（玩家 ID、商品、钻石、分成、精确下单时间）**；若常规模组存在「退款中」或「已退款」订单，将在作品行与对应订单行轻量化标出状态标签（正常订单及联大商品保持清爽不显示），并同步保留至 PDF / HTML 导出报表。
 - **高清 PDF 导出**：右上角一键导出排版精美的当日收益报表用于团队对账。
 
 ---

@@ -25,6 +25,8 @@ type ResourceSeed = {
   optionalLobbyScan?: boolean;
 };
 
+type OrderRefundStatus = "refunding" | "refunded";
+
 type RealtimeOrderItem = {
   orderId: string;
   playerId: string;
@@ -34,6 +36,8 @@ type RealtimeOrderItem = {
   income: number;
   time: string;
   timestamp: number;
+  refundStatus?: OrderRefundStatus;
+  refundStatusLabel?: string;
 };
 
 type RealtimeIncomeItem = ResourceSeed & {
@@ -41,6 +45,8 @@ type RealtimeIncomeItem = ResourceSeed & {
   points: number;
   income: number;
   orders: number;
+  refundingOrders?: number;
+  refundedOrders?: number;
   ok: boolean;
   statSource: "income" | "analysis";
   error?: string;
@@ -293,11 +299,16 @@ async function computeRealtimeIncome(
     });
   }
   const mergedIncomeItems = mergeAnalysisIncome(resourceSeeds, incomeItems, analysisById);
-  const allIncomeItems = removeRepeatedOrderLists(
-    sanitizeOrderItemsByTotals([...mergedIncomeItems, ...lobbyIncomeItems]),
+  const allIncomeItems = attachRefundOrderCounts(
+    removeRepeatedOrderLists(
+      sanitizeOrderItemsByTotals([...mergedIncomeItems, ...lobbyIncomeItems]),
+    ),
   );
   const resourceIncomeRows = allIncomeItems.filter(
-    (item) => item.source === "resource" && item.ok && item.diamonds > 0,
+    (item) =>
+      item.source === "resource" &&
+      item.ok &&
+      (item.diamonds > 0 || Boolean(item.refundingOrders) || Boolean(item.refundedOrders)),
   );
   const lobbyIncomeRows = allIncomeItems.filter(
     (item) => item.source === "lobby" && item.ok && item.diamonds > 0,
@@ -486,16 +497,54 @@ function getOrderTotals(orders: Record<string, unknown>[]) {
   );
 }
 
+function parseOrderRefundStatus(
+  order: Record<string, unknown>,
+): { refundStatus?: OrderRefundStatus; refundStatusLabel?: string } {
+  const candidates = [
+    order.refund_status,
+    order.refundStatus,
+    order.order_refund_status,
+    order.orderRefundStatus,
+    order.order_status,
+    order.orderStatus,
+  ];
+  for (const raw of candidates) {
+    if (raw === undefined || raw === null || raw === "") continue;
+    const text = String(raw).trim();
+    if (!text) continue;
+    const lower = text.toLowerCase();
+    if (
+      text === "309" ||
+      lower === "refunding" ||
+      lower === "refund_pending" ||
+      /退款中|申请退款/.test(text)
+    ) {
+      return { refundStatus: "refunding", refundStatusLabel: "退款中" };
+    }
+    if (
+      text === "310" ||
+      lower === "refunded" ||
+      lower === "refund_success" ||
+      /已退款|退款成功|退款完成/.test(text)
+    ) {
+      return { refundStatus: "refunded", refundStatusLabel: "已退款" };
+    }
+  }
+  return {};
+}
+
 function getOrderItems(
   orders: Record<string, unknown>[],
   resource: ResourceSeed,
   strictOrderScope: boolean,
 ): RealtimeOrderItem[] {
   const rate = resource.source === "lobby" ? LOBBY_DIAMOND_TO_CASH_RATE : DIAMOND_TO_CASH_RATE;
+  const trackRefundStatus = resource.source === "resource";
   return getOrdersForResource(orders, resource, strictOrderScope)
     .map((order, index) => {
       const amount = getOrderAmount(order);
       const timestamp = getOrderTimestamp(order);
+      const refund = trackRefundStatus ? parseOrderRefundStatus(order) : {};
       return {
         orderId: readString(order, [
           "order_id",
@@ -533,6 +582,12 @@ function getOrderItems(
           "time",
         ], "--"),
         timestamp,
+        ...(refund.refundStatus
+          ? {
+              refundStatus: refund.refundStatus,
+              refundStatusLabel: refund.refundStatusLabel,
+            }
+          : {}),
       };
     })
     .filter((order) => order.diamonds > 0)
@@ -818,14 +873,49 @@ function mergeAnalysisIncome(
   return [...byId.values()];
 }
 
+function orderTotalsCompatible(
+  orderItems: RealtimeOrderItem[],
+  targetDiamonds: number,
+  targetPoints: number | null,
+  targetOrders: number,
+) {
+  const allDiamonds = orderItems.reduce((sum, order) => sum + order.diamonds, 0);
+  const allPoints = orderItems.reduce((sum, order) => sum + order.points, 0);
+  const allMatch =
+    Math.round(allDiamonds) === Math.round(targetDiamonds) &&
+    (targetPoints === null || Math.round(allPoints) === Math.round(targetPoints)) &&
+    (targetOrders <= 0 || orderItems.length <= targetOrders);
+  if (allMatch) return true;
+
+  const hasRefunds = orderItems.some((order) => Boolean(order.refundStatus));
+  if (!hasRefunds) return false;
+
+  const nonRefunded = orderItems.filter((order) => order.refundStatus !== "refunded");
+  const nonRefundedDiamonds = nonRefunded.reduce((sum, order) => sum + order.diamonds, 0);
+  const nonRefundedPoints = nonRefunded.reduce((sum, order) => sum + order.points, 0);
+  if (
+    Math.round(nonRefundedDiamonds) === Math.round(targetDiamonds) &&
+    (targetPoints === null || Math.round(nonRefundedPoints) === Math.round(targetPoints)) &&
+    (targetOrders <= 0 || nonRefunded.length <= targetOrders)
+  ) {
+    return true;
+  }
+
+  const normalOnly = orderItems.filter((order) => !order.refundStatus);
+  const normalDiamonds = normalOnly.reduce((sum, order) => sum + order.diamonds, 0);
+  const normalPoints = normalOnly.reduce((sum, order) => sum + order.points, 0);
+  return (
+    Math.round(normalDiamonds) === Math.round(targetDiamonds) &&
+    (targetPoints === null || Math.round(normalPoints) === Math.round(targetPoints)) &&
+    (targetOrders <= 0 || normalOnly.length <= targetOrders)
+  );
+}
+
 function orderItemsMatchAnalysis(
   orderItems: RealtimeOrderItem[],
   analysis: { diamonds: number; points: number; orders: number },
 ) {
-  const orderDiamonds = orderItems.reduce((sum, order) => sum + order.diamonds, 0);
-  if (orderDiamonds !== analysis.diamonds) return false;
-  if (analysis.orders > 0 && orderItems.length > analysis.orders) return false;
-  return true;
+  return orderTotalsCompatible(orderItems, analysis.diamonds, null, analysis.orders);
 }
 
 function removeRepeatedOrderLists(items: RealtimeIncomeItem[]) {
@@ -880,16 +970,32 @@ function sanitizeOrderItemsByTotals(items: RealtimeIncomeItem[]) {
     const orderItems = item.orderItems ?? [];
     if (!orderItems.length) continue;
 
-    const orderDiamonds = orderItems.reduce((sum, order) => sum + order.diamonds, 0);
-    const orderPoints = orderItems.reduce((sum, order) => sum + order.points, 0);
-    const diamondsMatch = Math.round(orderDiamonds) === Math.round(item.diamonds);
-    const pointsMatch = Math.round(orderPoints) === Math.round(item.points);
-    const ordersMatch = item.orders <= 0 || orderItems.length <= item.orders;
-    if (!diamondsMatch || !pointsMatch || !ordersMatch) {
+    if (!orderTotalsCompatible(orderItems, item.diamonds, item.points, item.orders)) {
       item.orderItems = [];
     }
   }
 
+  return items;
+}
+
+function attachRefundOrderCounts(items: RealtimeIncomeItem[]) {
+  for (const item of items) {
+    if (item.source !== "resource" || !item.orderItems?.length) {
+      delete item.refundingOrders;
+      delete item.refundedOrders;
+      continue;
+    }
+    let refundingOrders = 0;
+    let refundedOrders = 0;
+    for (const order of item.orderItems) {
+      if (order.refundStatus === "refunding") refundingOrders += 1;
+      else if (order.refundStatus === "refunded") refundedOrders += 1;
+    }
+    if (refundingOrders > 0) item.refundingOrders = refundingOrders;
+    else delete item.refundingOrders;
+    if (refundedOrders > 0) item.refundedOrders = refundedOrders;
+    else delete item.refundedOrders;
+  }
   return items;
 }
 

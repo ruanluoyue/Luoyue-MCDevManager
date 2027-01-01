@@ -402,3 +402,146 @@ test("refresh preserves syncData comments and auto-reloads CommunityPanel withou
   assert.match(dashboardSource, /setCommunityRefreshNonce\(\(n\) => n \+ 1\)/);
   assert.match(dashboardSource, /refreshNonce=\{communityRefreshNonce\}/);
 });
+
+test("realtime-income surfaces refunding/refunded status ONLY on regular components and keeps order rows when day_detail excludes refunded totals", async () => {
+  const mod = { exports: {} };
+  vm.runInNewContext(compile(realtimeSource), {
+    ...globals,
+    module: mod,
+    exports: mod.exports,
+    console: { info() {} },
+    require: (p) => {
+      assert.equal(p, "../_lib");
+      return {
+        ...lib,
+        async mcDevGetPaged(_token, path) {
+          if (path === "items/categories/pe") {
+            return {
+              ok: true,
+              status: 200,
+              data: {
+                data: {
+                  count: 2,
+                  item: [
+                    { item_id: "mod-refund", item_name: "常规组件A", pri_type: 1, status: "online" },
+                    { item_id: "mod-all-refunded", item_name: "全退款组件B", pri_type: 1, status: "online" },
+                  ],
+                },
+              },
+            };
+          }
+          if (path === "goods/pe/summary") {
+            return {
+              ok: true,
+              status: 200,
+              data: {
+                data: {
+                  count: 1,
+                  item: [{ item_id: "lobby-ignore", item_name: "联大地图C", pri_type: 6 }],
+                },
+              },
+            };
+          }
+          return { ok: true, status: 200, data: { data: { item: [] } } };
+        },
+        async mcDevGet(_token, path) {
+          if (path === "data_analysis/day_detail/") {
+            return {
+              ok: true,
+              status: 200,
+              data: {
+                data: [
+                  // day_detail excludes the 200-diamond refunded order, leaving 500 + 300 = 800
+                  { iid: "mod-refund", diamond: 800, points: 0, cnt_buy: 2 },
+                  // Single-order component fully refunded -> 0 diamonds in day_detail
+                  { iid: "mod-all-refunded", diamond: 0, points: 0, cnt_buy: 1 },
+                ],
+              },
+            };
+          }
+          if (path === "items/categories/pe/mod-refund/incomes/") {
+            return {
+              ok: true,
+              status: 200,
+              data: {
+                data: {
+                  total_diamonds: 1000,
+                  orders: [
+                    { order_id: "r1", diamond: 500, create_time: 1796441001, refund_status: "" },
+                    { order_id: "r2", diamond: 300, create_time: 1796441002, refund_status: "退款中" },
+                    { order_id: "r3", diamond: 200, create_time: 1796441003, refund_status: 310 },
+                  ],
+                },
+              },
+            };
+          }
+          if (path === "items/categories/pe/mod-all-refunded/incomes/") {
+            return {
+              ok: true,
+              status: 200,
+              data: {
+                data: {
+                  total_diamonds: 0,
+                  orders: [
+                    { order_id: "r4", diamond: 250, create_time: 1796441004, refund_status: "已退款" },
+                  ],
+                },
+              },
+            };
+          }
+          if (path === "items/categories/pe/lobby-ignore/lobby_incomes/") {
+            return {
+              ok: true,
+              status: 200,
+              data: {
+                data: {
+                  total_diamonds: 400,
+                  orders: [
+                    { order_id: "l1", diamond: 400, create_time: 1796441005, refund_status: 309 },
+                  ],
+                },
+              },
+            };
+          }
+          return { ok: true, status: 200, data: { data: { total_diamonds: 0, orders: [] } } };
+        },
+      };
+    },
+  });
+
+  const resp = await mod.exports.GET(new Request("http://localhost/api/mcdev/realtime-income?platform=pe&day=2026-12-06&fresh=1", {
+    headers: { cookie: "mcdev_ntes_sess=refund-fixture" },
+  }));
+  assert.equal(resp.status, 200);
+  const body = await resp.json();
+  const byId = new Map(body.items.map((item) => [item.itemId, item]));
+
+  const regular = byId.get("mod-refund");
+  assert.ok(regular, "regular component should be present");
+  assert.equal(regular.diamonds, 800);
+  assert.equal(regular.refundingOrders, 1);
+  assert.equal(regular.refundedOrders, 1);
+  assert.equal(regular.orderItems.length, 3, "orderItems must be preserved when day_detail excludes refunded amount");
+  const byOrderId = new Map(regular.orderItems.map((o) => [o.orderId, o]));
+  assert.equal(byOrderId.get("r1")?.refundStatus, undefined);
+  assert.equal(byOrderId.get("r2")?.refundStatus, "refunding");
+  assert.equal(byOrderId.get("r2")?.refundStatusLabel, "退款中");
+  assert.equal(byOrderId.get("r3")?.refundStatus, "refunded");
+  assert.equal(byOrderId.get("r3")?.refundStatusLabel, "已退款");
+
+  const allRefunded = byId.get("mod-all-refunded");
+  assert.ok(allRefunded, "fully-refunded regular component should still appear");
+  assert.equal(allRefunded.diamonds, 0);
+  assert.equal(allRefunded.refundedOrders, 1);
+  assert.equal(allRefunded.refundingOrders, undefined);
+  assert.equal(allRefunded.orderItems.length, 1);
+  assert.equal(allRefunded.orderItems[0].refundStatus, "refunded");
+
+  const lobby = byId.get("lobby-ignore");
+  assert.ok(lobby, "lobby item should still appear");
+  assert.equal(lobby.refundingOrders, undefined, "lobby must NOT show refund counts");
+  assert.equal(lobby.refundedOrders, undefined, "lobby must NOT show refund counts");
+  assert.equal(lobby.orderItems[0]?.refundStatus, undefined, "lobby orders must NOT carry refundStatus");
+  assert.equal(body.resourceTotalDiamonds, 800);
+  assert.equal(body.lobbyTotalDiamonds, 400);
+});

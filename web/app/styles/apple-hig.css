@@ -2012,10 +2012,43 @@ button:active:not(:disabled) {
   min-width: 0;
 }
 
+.order-row-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
 .order-row-main strong {
   font-size: 14px;
   font-weight: 700;
   color: var(--apple-ink);
+}
+
+.order-refund-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.order-refund-pill.is-refunding {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+
+.order-refund-pill.is-refunded {
+  background: rgba(239, 68, 68, 0.13);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.32);
 }
 
 .order-row-main span {
@@ -3745,6 +3778,18 @@ button:active:not(:disabled) {
 :root[data-theme="dark"] .message-row em.is-forbid {
   background: rgba(255, 69, 58, 0.2);
   color: #ff8a80;
+}
+
+:root[data-theme="dark"] .order-refund-pill.is-refunding {
+  background: rgba(255, 159, 10, 0.2);
+  color: #ffc266;
+  border-color: rgba(255, 159, 10, 0.38);
+}
+
+:root[data-theme="dark"] .order-refund-pill.is-refunded {
+  background: rgba(255, 69, 58, 0.2);
+  color: #ff8a80;
+  border-color: rgba(255, 69, 58, 0.38);
 }
 
 :root[data-theme="dark"] .period-profit-card {

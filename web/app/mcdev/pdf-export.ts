@@ -1042,7 +1042,19 @@ async function downloadRealtimeIncomePdf({
       const bodyStyle = sans(9, PDF_INK, 500);
       const playerStyle = mono(8.2, PDF_MUTED, 400);
       const timeStyle = sans(8.2, PDF_MUTED, 400);
-      const productLines = wrapPdfCanvasText(measurePage, order.productName || item.itemName, tableColumns[0].width - 14, bodyStyle, 2);
+      const refundTag =
+        item.source !== "lobby" && order.refundStatus
+          ? order.refundStatus === "refunded"
+            ? " [已退款]"
+            : " [退款中]"
+          : "";
+      const productLines = wrapPdfCanvasText(
+        measurePage,
+        `${order.productName || item.itemName}${refundTag}`,
+        tableColumns[0].width - 14,
+        bodyStyle,
+        2,
+      );
       const playerLines = wrapPdfCanvasText(measurePage, order.playerId || "--", tableColumns[1].width - 12, playerStyle, 2);
       const timeLines = wrapPdfCanvasText(measurePage, (order.time || "--").replace(" ", "\n"), tableColumns[4].width - 12, timeStyle, 2);
       const lineCount = Math.max(productLines.length, playerLines.length, timeLines.length);

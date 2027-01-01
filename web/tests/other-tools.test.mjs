@@ -675,7 +675,10 @@ test("NetEase FilePicker upload URL resolver & PE update payload schema", async 
   assert.equal("status" in updated, false);
   assert.equal("online_time" in updated, false);
   assert.equal("whitelist" in updated, false);
-  assert.equal("tags" in updated, false);
+  assert.deepEqual(updated.tags, [
+    { name: "PVP", source: 1 },
+    { name: "床战", source: 0 },
+  ]);
   // Normalized types
   assert.deepEqual(updated.mc_version, ["1.20"]);
   assert.deepEqual(updated.white_list, ["10001"]);

@@ -49,6 +49,8 @@ export type RealtimePayload = {
   items: RealtimeIncomeItem[];
 };
 
+export type OrderRefundStatus = "refunding" | "refunded";
+
 export type RealtimeIncomeItem = {
   itemId: string;
   itemName: string;
@@ -59,6 +61,8 @@ export type RealtimeIncomeItem = {
   points: number;
   income: number;
   orders: number;
+  refundingOrders?: number;
+  refundedOrders?: number;
   ok: boolean;
   error?: string;
   orderItems?: RealtimeOrderItem[];
@@ -72,6 +76,8 @@ export type RealtimeOrderItem = {
   income: number;
   time: string;
   timestamp: number;
+  refundStatus?: OrderRefundStatus;
+  refundStatusLabel?: string;
 };
 
 export type PeriodProfitPayload = {
